@@ -102,6 +102,136 @@ Titolo e descrizione per pagina, `hreflang`, `@astrojs/sitemap`, `robots.txt`.
 ## Fuori ambito
 CMS, blog, login, pagine di dettaglio dei progetti, database del sito.
 
+## Piano di implementazione
+
+**Obiettivo:** portfolio Astro bilingue con form di contatto, come descritto sopra.
+**Stack:** TypeScript strict, Astro 7 (Node >= 22.23.4), React, Tailwind CSS, Tabler Icons, nodemailer, `node:test`.
+
+### Vincoli globali
+- Valgono tutte le sezioni sopra: URL, variabili d'ambiente, dipendenze, contenuti di esempio.
+- Variabili SMTP lette a runtime da `process.env`, mai da `import.meta.env` (finirebbero nella build).
+- Nessuna dipendenza fuori elenco senza approvazione.
+- Per ogni subtask: implementa, verifica, commit e push, mini report.
+
+### Stato
+Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
+
+| ID | Subtask | Stato |
+|---|---|---|
+| D1 | User flow e design system | da fare |
+| D2 | Mockup, stati e breakpoint | da fare |
+| T1 | Setup progetto | da fare |
+| T2 | Layout, lingue, tema | da fare |
+| T3 | Dati e pagina progetti | da fare |
+| T4 | Landing | da fare |
+| T5 | API di contatto | da fare |
+| T6 | Pagina contatti | da fare |
+| T7 | Privacy, 404, SEO | da fare |
+| Q1 | QA | da fare |
+| R1 | Deploy e consegna | da fare |
+
+### M1. Design (fase 2)
+
+#### D1. User flow e design system
+- **Obiettivo e requisiti:** decidere insieme logo, colori e font; token per tema chiaro e scuro; componenti con stati.
+- **Dipendenze:** piano approvato. **Tecnologie:** Figma.
+- **Accettazione:** flussi "vede i progetti" e "invia un messaggio" disegnati; token e componenti approvati.
+- **Verifica:** contrasto AA in entrambi i temi. **Rischi:** font o immagini senza licenza.
+
+#### D2. Mockup, stati e breakpoint
+- **Obiettivo e requisiti:** le 4 pagine e la 404 a 360, 768 e 1440 px; hero animata; stati del form (vuoto, errore, invio, riuscito, fallito); menu mobile e impostazioni.
+- **Dipendenze:** D1. **Tecnologie:** Figma.
+- **Accettazione:** approvazione di tutte le schermate. **Verifica:** revisione insieme, anche con i testi inglesi.
+- **Rischi:** animazione troppo pesante per i telefoni.
+
+### M2. Sviluppo (fase 3)
+
+#### T1. Setup progetto
+- **Obiettivo e requisiti:** progetto Astro con adapter Node, React, Tailwind, sitemap; token di D1; `.gitignore` con `.env`; `.env.example` senza valori.
+- **File:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/styles/global.css`.
+- **Produce:** script `dev`, `build`, `check` (`astro check`), `test` (`node --test "tests/**/*.test.ts"`).
+- **Dipendenze:** D2. **Tecnologie:** Astro, Tailwind, React.
+- **Accettazione:** `npm run check && npm run build` senza errori. **Verifica:** stessi comandi.
+- **Rischi:** versioni recenti con API cambiate: controllare la documentazione ufficiale.
+
+#### T2. Layout, lingue, tema
+- **Obiettivo e requisiti:** header (logo, navbar, pulsante contatto, impostazioni), footer, menu mobile, routing IT/EN, tema.
+- **File:** `src/i18n/{index,it,en}.ts`, `src/layouts/Base.astro`, `src/components/{Header,Footer}.astro`, `src/components/SettingsMenu.tsx`.
+- **Produce:** `type Lang = 'it' | 'en'`; `type RouteKey = 'home' | 'projects' | 'contact' | 'privacy'`; `routes: Record<RouteKey, Record<Lang, string>>`; `t(lang: Lang): Dict` (`en.ts` tipizzato come `it.ts`); `<Base lang route title description>`.
+- **Tema:** chiave `localStorage` `theme` (`light` | `dark`), classe `dark` su `<html>`, script inline nell'head. Se `localStorage` è bloccato segue il sistema senza errori.
+- **Dipendenze:** T1. **Tecnologie:** Astro i18n, React.
+- **Accettazione:** cambio lingua porta alla pagina equivalente; tema persiste senza lampeggio; tutto usabile da tastiera.
+- **Verifica:** `npm run check`; prova manuale, anche con lo storage bloccato. **Rischi:** lampeggio del tema.
+
+#### T3. Dati e pagina progetti
+- **Obiettivo e requisiti:** collection con 4-5 progetti di esempio e pagina elenco in due lingue.
+- **File:** `src/content.config.ts`, `src/content/projects/*.json`, `src/lib/projects.ts`, `src/components/ProjectCard.astro`, `src/components/pages/ProjectsPage.astro`, `src/pages/progetti.astro`, `src/pages/en/projects.astro`, `tests/projects.test.ts`.
+- **Schema:** `title`, `description`, `imageAlt`: `{ it, en }`; `tags: string[]`; `image`; `url?`, `repo?`; `order: number`; `featured: boolean`.
+- **Produce:** `sortByOrder(list)`, `pickFeatured(list)` (primi 3 `featured` per `order`); `<ProjectCard project lang>`.
+- **Dipendenze:** T2. **Tecnologie:** content collections.
+- **Accettazione:** tutti i progetti in ordine; link assenti non mostrati.
+- **Verifica:** test `pickFeatured returns first three featured by order`: con 4 featured in ordine sparso e 1 no, restituisce gli `order` 1, 2, 3.
+- **Rischi:** immagini pesanti: usare `astro:assets`.
+
+#### T4. Landing
+- **Obiettivo e requisiti:** hero animata, About con esperienza, 3 progetti e pulsante verso l'elenco.
+- **File:** `src/components/Hero.tsx`, `src/components/pages/HomePage.astro`, `src/pages/index.astro`, `src/pages/en/index.astro`.
+- **Dipendenze:** T3. **Tecnologie:** React (solo hero).
+- **Accettazione:** fedele a D2; testo della hero leggibile senza JavaScript; animazione ferma con `prefers-reduced-motion`.
+- **Verifica:** confronto con Figma ai 3 breakpoint; prova senza JavaScript e con movimento ridotto.
+- **Rischi:** hero che abbassa Lighthouse.
+
+#### T5. API di contatto
+- **Obiettivo e requisiti:** `POST /api/contact` con validazione, antispam e invio email.
+- **File:** `src/lib/contact.ts`, `src/lib/mail.ts`, `src/pages/api/contact.ts` (`prerender = false`), `tests/contact.test.ts`.
+- **Produce:**
+  - `createRateLimiter(max: number, windowMs: number, now?: () => number): (key: string) => boolean`
+  - `handleContact(body: unknown, ip: string, deps: { allow(ip: string): boolean; send(m: Message): Promise<void> }): Promise<{ status: 200 | 400 | 429 | 502 }>`
+  - `type Message = { name: string; email: string; message: string }`; `sendMail(m: Message): Promise<void>`
+- **Regole:** campi `name` 1-100 senza a capo, `email` valida fino a 254, `message` 10-5000, `privacy: true`, trappola `website`. Trappola compilata: 200 senza invio. Limite: 5 invii ogni 10 minuti per IP. `SMTP_PORT` 465 usa TLS implicito.
+- **Dipendenze:** T1. **Tecnologie:** Zod (`astro/zod`), nodemailer.
+- **Accettazione e verifica** (`npm test`):
+  - dati validi: 200 e `send` chiamato una volta
+  - corpo non JSON o `null`, nome con a capo, messaggio di 9 caratteri, `privacy` falso: 400, nessun invio
+  - `website` compilato: 200, nessun invio
+  - sesto invio in 10 minuti: 429; dopo la finestra torna 200
+  - `send` che fallisce, anche per variabili mancanti: 502
+- **Rischi:** dietro un proxy l'IP può risultare uguale per tutti (da configurare in R1).
+
+#### T6. Pagina contatti
+- **Obiettivo e requisiti:** form con etichette, errori per campo, link all'informativa, stati di D2.
+- **File:** `src/components/ContactForm.tsx`, `src/components/pages/ContactPage.astro`, `src/pages/contatti.astro`, `src/pages/en/contact.astro`.
+- **Dipendenze:** T2, T5. **Tecnologie:** React, `fetch`.
+- **Accettazione:** pulsante disattivato durante l'invio; su errore o rete assente il testo resta; messaggi nella lingua della pagina e annunciati ai lettori di schermo; avviso se JavaScript è disattivato.
+- **Verifica:** prova manuale di ogni stato, doppio clic e rete spenta. **Rischi:** senza SMTP si vede solo l'errore: per provare il successo serve un account di test.
+
+#### T7. Privacy, 404, SEO
+- **Obiettivo e requisiti:** informativa IT/EN (bozza, non è consulenza legale), 404, titoli, descrizioni, `hreflang`, sitemap, `robots.txt`.
+- **File:** `src/components/pages/PrivacyPage.astro`, `src/pages/privacy.astro`, `src/pages/en/privacy.astro`, `src/pages/404.astro`, `public/robots.txt`.
+- **Dipendenze:** T2. **Tecnologie:** `@astrojs/sitemap`.
+- **Accettazione:** 404 bilingue; ogni pagina ha titolo, descrizione e `hreflang`; sitemap generata.
+- **Verifica:** build e controllo dell'HTML. **Rischi:** dominio non ancora noto: `site` provvisorio, da cambiare in R1.
+
+### M3. QA (fase 4)
+
+#### Q1. QA
+- **Obiettivo e requisiti:** tutta la checklist "Definition of Done" di PLANNER.md, con report.
+- **Dipendenze:** T1-T7. **Tecnologie:** Lighthouse, `npm audit`, browser.
+- **Accettazione:** almeno 90% dei criteri superati, nessun problema critico, Lighthouse 90+.
+- **Verifica:** Chrome, Firefox, Safari (dove disponibile), mobile; invio reale di un'email.
+- **Rischi:** password per le app non ancora creata.
+
+### M4. Deploy e consegna (fase 5)
+
+#### R1. Deploy e consegna
+- **Obiettivo e requisiti:** anteprima, poi produzione sul server: Node, processo persistente, proxy, HTTPS, variabili, statistiche, contenuti veri, istruzioni e manutenzione.
+- **Dipendenze:** Q1, dati di server e dominio, contenuti veri. **Tecnologie:** da decidere con il server.
+- **Accettazione:** sito online in HTTPS, email ricevuta, limite invii basato sull'IP reale, nessun contenuto di esempio.
+- **Verifica:** prova dal dominio pubblico. **Rischi:** server senza Node adatto o senza risorse per Umami.
+
+### Decisioni
+Scelte e motivi sono nelle sezioni "Scelte" e "Approcci valutati".
+
 ## Questioni aperte
 - Testi, foto, esperienza e progetti veri.
 - Logo, colori, font: da decidere insieme in fase di design.
