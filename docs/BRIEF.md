@@ -92,7 +92,8 @@ Titolo e descrizione per pagina, `hreflang`, `@astrojs/sitemap`, `robots.txt`.
 
 ## Dipendenze
 `astro`, `@astrojs/node`, `@astrojs/react`, `@astrojs/sitemap`, `react`, `react-dom`, `tailwindcss`,
-`@tailwindcss/vite`, `@tabler/icons-react`, `nodemailer`, `typescript`, `@astrojs/check`.
+`@tailwindcss/vite`, `@tabler/icons-react`, `nodemailer`, `typescript@^6`, `@astrojs/check`,
+`@types/node`, `@types/react`, `@types/react-dom`, `@types/nodemailer`.
 
 ## Rimandato
 - Aspetto grafico e animazioni della hero: fase di design.
@@ -111,6 +112,9 @@ CMS, blog, login, pagine di dettaglio dei progetti, database del sito.
 - Valgono tutte le sezioni sopra: URL, variabili d'ambiente, dipendenze, contenuti di esempio.
 - Variabili SMTP lette a runtime da `process.env`, mai da `import.meta.env` (finirebbero nella build).
 - Nessuna dipendenza fuori elenco senza approvazione.
+- `.env` non viene caricato da solo in `process.env`: in sviluppo `astro.config.mjs` chiama `process.loadEnvFile()`
+  (ignorando il file mancante); il server costruito parte con `node --env-file=.env` o variabili del servizio.
+- I file importati dai test usano da `astro:*` solo `import type`; gli import relativi hanno l'estensione `.ts`.
 - Per ogni subtask: implementa, verifica, commit e push, mini report.
 
 ### Stato
@@ -151,13 +155,14 @@ Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
 - **File:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/styles/global.css`.
 - **Produce:** script `dev`, `build`, `check` (`astro check`), `test` (`node --test "tests/**/*.test.ts"`).
 - **Dipendenze:** D2. **Tecnologie:** Astro, Tailwind, React.
-- **Accettazione:** `npm run check && npm run build` senza errori. **Verifica:** stessi comandi.
+- **Accettazione:** `npm run check && npm run build` senza errori; in sviluppo una variabile di `.env` è leggibile da `process.env` in un endpoint.
+- **Verifica:** stessi comandi e prova temporanea della variabile.
 - **Rischi:** versioni recenti con API cambiate: controllare la documentazione ufficiale.
 
 #### T2. Layout, lingue, tema
 - **Obiettivo e requisiti:** header (logo, navbar, pulsante contatto, impostazioni), footer, menu mobile, routing IT/EN, tema.
 - **File:** `src/i18n/{index,it,en}.ts`, `src/layouts/Base.astro`, `src/components/{Header,Footer}.astro`, `src/components/SettingsMenu.tsx`.
-- **Produce:** `type Lang = 'it' | 'en'`; `type RouteKey = 'home' | 'projects' | 'contact' | 'privacy'`; `routes: Record<RouteKey, Record<Lang, string>>`; `t(lang: Lang): Dict` (`en.ts` tipizzato come `it.ts`); `<Base lang route title description>`.
+- **Produce:** `type Lang = 'it' | 'en'`; `type RouteKey = 'home' | 'projects' | 'contact' | 'privacy'`; `routes: Record<RouteKey, Record<Lang, string>>`; `t(lang: Lang): Dict` (`en.ts` tipizzato come `it.ts`); `<Base lang route? title description>` (senza `route`, come nella 404, il cambio lingua porta alla home e non c'è `hreflang`).
 - **Tema:** chiave `localStorage` `theme` (`light` | `dark`), classe `dark` su `<html>`, script inline nell'head. Se `localStorage` è bloccato segue il sistema senza errori.
 - **Dipendenze:** T1. **Tecnologie:** Astro i18n, React.
 - **Accettazione:** cambio lingua porta alla pagina equivalente; tema persiste senza lampeggio; tutto usabile da tastiera.
@@ -168,6 +173,7 @@ Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
 - **File:** `src/content.config.ts`, `src/content/projects/*.json`, `src/lib/projects.ts`, `src/components/ProjectCard.astro`, `src/components/pages/ProjectsPage.astro`, `src/pages/progetti.astro`, `src/pages/en/projects.astro`, `tests/projects.test.ts`.
 - **Schema:** `title`, `description`, `imageAlt`: `{ it, en }`; `tags: string[]`; `image`; `url?`, `repo?`; `order: number`; `featured: boolean`.
 - **Produce:** `sortByOrder(list)`, `pickFeatured(list)` (primi 3 `featured` per `order`); `<ProjectCard project lang>`.
+  `src/lib/projects.ts` contiene solo funzioni pure; `getCollection` sta nelle pagine.
 - **Dipendenze:** T2. **Tecnologie:** content collections.
 - **Accettazione:** tutti i progetti in ordine; link assenti non mostrati.
 - **Verifica:** test `pickFeatured returns first three featured by order`: con 4 featured in ordine sparso e 1 no, restituisce gli `order` 1, 2, 3.
@@ -188,11 +194,12 @@ Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
   - `createRateLimiter(max: number, windowMs: number, now?: () => number): (key: string) => boolean`
   - `handleContact(body: unknown, ip: string, deps: { allow(ip: string): boolean; send(m: Message): Promise<void> }): Promise<{ status: 200 | 400 | 429 | 502 }>`
   - `type Message = { name: string; email: string; message: string }`; `sendMail(m: Message): Promise<void>`
+- **Endpoint:** se il JSON non si legge, passa `null` a `handleContact`.
 - **Regole:** campi `name` 1-100 senza a capo, `email` valida fino a 254, `message` 10-5000, `privacy: true`, trappola `website`. Trappola compilata: 200 senza invio. Limite: 5 invii ogni 10 minuti per IP. `SMTP_PORT` 465 usa TLS implicito.
 - **Dipendenze:** T1. **Tecnologie:** Zod (`astro/zod`), nodemailer.
 - **Accettazione e verifica** (`npm test`):
   - dati validi: 200 e `send` chiamato una volta
-  - corpo non JSON o `null`, nome con a capo, messaggio di 9 caratteri, `privacy` falso: 400, nessun invio
+  - corpo `null` o non valido, nome con a capo, messaggio di 9 caratteri, `privacy` falso: 400, nessun invio
   - `website` compilato: 200, nessun invio
   - sesto invio in 10 minuti: 429; dopo la finestra torna 200
   - `send` che fallisce, anche per variabili mancanti: 502
@@ -208,8 +215,8 @@ Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
 #### T7. Privacy, 404, SEO
 - **Obiettivo e requisiti:** informativa IT/EN (bozza, non è consulenza legale), 404, titoli, descrizioni, `hreflang`, sitemap, `robots.txt`.
 - **File:** `src/components/pages/PrivacyPage.astro`, `src/pages/privacy.astro`, `src/pages/en/privacy.astro`, `src/pages/404.astro`, `public/robots.txt`.
-- **Dipendenze:** T2. **Tecnologie:** `@astrojs/sitemap`.
-- **Accettazione:** 404 bilingue; ogni pagina ha titolo, descrizione e `hreflang`; sitemap generata.
+- **Dipendenze:** T3, T4, T6. **Tecnologie:** `@astrojs/sitemap`.
+- **Accettazione:** 404 bilingue; ogni pagina ha titolo e descrizione, e `hreflang` (esclusa la 404); sitemap generata.
 - **Verifica:** build e controllo dell'HTML. **Rischi:** dominio non ancora noto: `site` provvisorio, da cambiare in R1.
 
 ### M3. QA (fase 4)
