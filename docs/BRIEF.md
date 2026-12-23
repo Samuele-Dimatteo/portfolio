@@ -2,7 +2,7 @@
 
 Documento unico di requisiti, design e piano. Ogni modifica di progettazione si fa qui.
 
-Livello: **L1** (vetrina). Repository pubblico: niente dati personali, budget o segreti.
+Livello: **L1** (vetrina). Repository pubblico: i contenuti pubblicati sul sito possono stare qui; mai password, chiavi API, file .env, budget o altri dati non destinati al sito.
 
 ## Obiettivo
 Da qualsiasi dispositivo, un visitatore capisce chi sono e cosa faccio, vede i miei progetti e riesce a inviarmi un messaggio.
@@ -79,7 +79,7 @@ Campi: nome, email, messaggio, presa visione dell'informativa. Invio in JSON a `
 - Il server non salva i messaggi. Il form richiede JavaScript.
 
 ## Contenuti di esempio
-Progetti e testi inventati ma realistici, con nota "esempio". Nessun dato reale nel repository.
+Progetti e testi inventati ma realistici, con nota "esempio". I contenuti veri destinati al sito possono stare nel repository; i segreti mai.
 
 ## SEO
 Titolo e descrizione per pagina, `hreflang`, `@astrojs/sitemap`, `robots.txt`.
