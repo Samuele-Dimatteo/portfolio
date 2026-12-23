@@ -239,6 +239,10 @@ Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
 ### Decisioni
 Scelte e motivi sono nelle sezioni "Scelte" e "Approcci valutati".
 
+- Piano approvato; fase in corso: 2 (design).
+- Esecuzione: per ogni subtask sotto-agenti in parallelo, quanti ne servono (massimo 5), ciascuno su file
+  o parti distinte; un subtask alla volta. Revisore sempre alla fine.
+
 ## Questioni aperte
 - Testi, foto, esperienza e progetti veri.
 - Logo, colori, font: da decidere insieme in fase di design.
