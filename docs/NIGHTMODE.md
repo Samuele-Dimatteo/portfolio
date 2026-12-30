@@ -23,4 +23,39 @@ Branch: `night/2026-12-30`.
 ## Open items
 
 - Firefox, Safari and a real phone were not tested. Recommendation: try the bar, drawer and menu on your phone and in Firefox.
-- No favicon yet, so the browser logs a 404 for it. Recommendation: add it with the SEO task (M6) once you choose the artwork.
+
+## 2026-12-30: M3 to M6
+
+Built on the same branch while M2 is still awaiting approval, as requested. M5 is not complete: no real
+message has been delivered.
+
+| Choice | Why | Verified |
+|---|---|---|
+| Motto "Costruisco web." / "I build for the web." and workflow in first person singular | Copy rule in the brief | Screenshots |
+| The motto types itself with CSS; keys typed by the visitor appear at the bottom of the terminal | Works without JavaScript and keeps normal keyboard behaviour | Headless Chromium |
+| Timeline is stacked when the sticky panel does not fit the screen, without JavaScript and with reduced motion | Never traps scrolling. Phones with browser toolbars may get the stacked version | Headless Chromium |
+| 404 page rendered by the server, not prerendered (changes the architecture decision) | English copy under `/en/` and the requested path in the terminal | Status 404 and escaping checked |
+| "privacy policy" in the form is an underlined link opening a new tab | Typed text is not lost; Figma shows plain text | Headless Chromium |
+| Contact API also rejects non-JSON requests and bodies over 40 KB; only valid attempts count for the rate limit | Abuse protection | 17 tests, fake SMTP server |
+| Cookie paragraph says only the theme choice is stored | The language is in the URL, nothing is stored for it | Read |
+| Sample projects link to `https://example.com` | Keeps the buttons of the design visible | Build |
+| Favicon: blue square with an accent dot | Placeholder to avoid the missing file error | Build |
+| Page titles are "Page \| Samuele Dimatteo"; new descriptions per page | SEO | Built HTML |
+| Sample texts in American English, as in Figma | One spelling | Search |
+
+## Sample content to replace
+
+- Second paragraph of the About page, including hobbies.
+- Timeline steps 2023 and Today, and the short versions on the landing page.
+- Tool names under Skills, the three projects, photo and images.
+- Bracketed data in the privacy policy (date, address, email, retention, providers).
+
+## Needs you
+
+- SMTP app password: put `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` in `.env`, restart and
+  send one message from `/contatti`. Recommendation: do it before approving M5.
+- Domain: `site` in `astro.config.mjs` is `https://example.com`; canonical links, sitemap and robots use it.
+- Behind a proxy all visitors share one rate limit until the proxy settings are done (R1).
+- The floating button covers the right end of the timeline progress bar on desktop. Recommendation: leave it
+  unless it bothers you.
+- The privacy text says there are no analytics tools; update it if Umami is added.
