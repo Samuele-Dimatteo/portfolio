@@ -34,7 +34,10 @@
   --color-page: light-dark(#fffaff, #1f1f1f);
   --color-text: light-dark(#1f1f1f, #fffaff);
   --color-hero: light-dark(#24447f, #22324f);
-  --color-surface: light-dark(#e8effc, #2a2a2a);
+  --color-surface: light-dark(#e8effc, #22324f);
+  --color-panel: light-dark(#fffaff, #2a2a2a);
+  --color-band: light-dark(#1f1f1f, #2a2a2a);
+  --color-card: light-dark(#1f1f1f, #22324f);
   --color-accent-text: light-dark(#9a5a24, #e29d65);
   --color-error: light-dark(#b3261e, #f2b8b5);
 }
