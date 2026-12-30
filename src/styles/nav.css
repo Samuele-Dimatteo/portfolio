@@ -228,6 +228,18 @@ html:has(dialog[open]) {
   @apply flex items-center justify-between;
 }
 
+.capsule {
+  padding-inline: 16px;
+}
+.capsule .tinted-button {
+  height: 44px;
+  flex: none;
+  padding: 4px;
+}
+.capsule .tinted-button > span {
+  width: 36px;
+}
+
 .capsule,
 .sheet {
   box-shadow: var(--shadow);

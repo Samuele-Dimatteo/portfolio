@@ -59,3 +59,19 @@ message has been delivered.
 - The floating button covers the right end of the timeline progress bar on desktop. Recommendation: leave it
   unless it bothers you.
 - The privacy text says there are no analytics tools; update it if Umami is added.
+
+## 2026-12-30: review of M3 to M6
+
+| Choice | Why | Verified |
+|---|---|---|
+| Form field and checkbox borders at 55% text colour, stronger than Figma | 3:1 contrast for control edges | Not measured |
+| The terminal ignores `/` and `'`, and Space scrolls after 5 seconds without typing | Browser shortcuts and scrolling keep working | Not re-tested after the change |
+| Visible focus ring on accent buttons, smaller headings and thumbnails with large browser text | Review findings | Overflow measured with a 32px default font |
+
+## Accepted limits
+
+- Theme colours use `light-dark()`: Safari before 17.5 and Firefox before 120 show broken colours.
+  Recommendation: accept and state it as the minimum supported version.
+- With a 32px default font at 320px width, some pages still overflow by up to 5px.
+- With a 32px default font, the dotted wordmark in the mobile bar is small and hard to read.
+- The rate limit counts each IPv6 address separately. Recommendation: group by /64 with the proxy setup (R1).

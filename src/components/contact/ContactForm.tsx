@@ -14,7 +14,7 @@ const empty: Values = { name: '', email: '', message: '', privacy: false };
 const card =
   '@container flex flex-col rounded-general bg-panel px-5 py-6 shadow-[0_12px_32px_light-dark(#05122e38,transparent)] desk:p-12';
 const control =
-  'w-full rounded-xl border border-text/35 bg-page p-4 text-base leading-6 placeholder:text-text/65 aria-invalid:border-2 aria-invalid:border-error';
+  'w-full rounded-xl border border-text/55 bg-page p-4 text-base leading-6 placeholder:text-text/65 aria-invalid:border-2 aria-invalid:border-error';
 const errorText = 'text-sm leading-5 font-semibold text-error';
 const arrow = <span aria-hidden="true">→</span>;
 
@@ -179,7 +179,7 @@ export default function ContactForm({ text, privacyHref }: Props) {
                   aria-invalid={problems.privacy ? true : undefined}
                   aria-describedby={problems.privacy ? 'contact-privacy-error' : undefined}
                   onChange={(event) => change('privacy', event.target.checked)}
-                  className="peer col-start-1 row-start-1 size-6 cursor-pointer appearance-none rounded-md border-[1.5px] border-text/45 bg-page checked:border-accent checked:bg-accent aria-invalid:border-2 aria-invalid:border-error"
+                  className="peer col-start-1 row-start-1 size-6 cursor-pointer appearance-none rounded-md border-[1.5px] border-text/55 bg-page checked:border-accent checked:bg-accent aria-invalid:border-2 aria-invalid:border-error"
                 />
                 <span aria-hidden="true" className="pointer-events-none invisible col-start-1 row-start-1 self-center justify-self-center text-base font-bold text-ink peer-checked:visible">
                   ✓

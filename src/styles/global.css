@@ -50,6 +50,12 @@
     @apply bg-page font-sans text-text;
   }
 
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
@@ -69,6 +75,10 @@
     @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-button bg-accent px-8 py-4 text-base font-bold text-ink;
   }
 
+  .btn:focus-visible {
+    outline-color: var(--color-text);
+  }
+
   .tag {
     @apply inline-flex items-center rounded-full border border-accent px-3 py-1 font-mono text-xs;
   }
@@ -80,6 +90,7 @@
     @apply border-b;
   }
   .arrow-list > li::before {
+    content: "→";
     content: "→" / "";
     @apply text-accent-text;
   }
