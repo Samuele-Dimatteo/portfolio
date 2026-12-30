@@ -28,6 +28,6 @@ const views = { home: Home, about: About, projects: Projects, services: Services
 const View = views[route];
 ---
 
-<Base lang={lang} route={route} title={text.titles[route]} description={text.description}>
+<Base lang={lang} route={route} title={route === 'home' ? text.titles.home : `${text.titles[route]} | ${text.titles.home}`} description={text.descriptions[route]}>
   <View lang={lang} />
 </Base>

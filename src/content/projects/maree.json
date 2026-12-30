@@ -5,11 +5,11 @@
   },
   "summary": {
     "it": "Maree del porto più vicino.",
-    "en": "Tides for the nearest harbour."
+    "en": "Tides for the nearest harbor."
   },
   "description": {
     "it": "Orari di alta e bassa marea per il porto più vicino, leggibili sotto il sole.",
-    "en": "High and low tide times for the nearest harbour, readable in bright sun."
+    "en": "High and low tide times for the nearest harbor, readable in bright sun."
   },
   "features": {
     "it": [

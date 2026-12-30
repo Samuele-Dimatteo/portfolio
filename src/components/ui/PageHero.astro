@@ -2,14 +2,15 @@
 interface Props {
   title: string;
   lead?: string;
+  titleClass?: string;
 }
 
-const { title, lead } = Astro.props;
+const { title, lead, titleClass } = Astro.props;
 ---
 
 <header class="bg-hero py-12 text-snow desk:pt-38 desk:pb-24">
   <div class="wrap">
-    <h1 class="font-mono text-5xl leading-none font-extrabold desk:text-8xl">{title}</h1>
+    <h1 class:list={['font-mono text-5xl leading-none font-extrabold tracking-tight desk:text-8xl', titleClass]}>{title}</h1>
     {lead && <p class="mt-3 text-lg leading-7 opacity-85 desk:text-2xl desk:leading-8">{lead}</p>}
   </div>
 </header>

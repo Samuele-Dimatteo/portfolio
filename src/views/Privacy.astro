@@ -12,7 +12,7 @@ const text = copy[lang];
 ---
 
 <main class="border-b border-text/15">
-  <PageHero title={text.title} lead={text.lead} />
+  <PageHero titleClass="max-desk:leading-[60px]" title={text.title} lead={text.lead} />
   <div class="wrap divide-y divide-text/15 py-16 desk:py-24">
     {
       text.sections.map((section) => (

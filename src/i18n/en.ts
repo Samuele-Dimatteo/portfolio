@@ -24,6 +24,14 @@ export const en: Dictionary = {
     rights: '© 2026 Samuele Dimatteo. All rights reserved.',
     privacy: 'Privacy policy',
   },
+  descriptions: {
+    home: 'Websites and web applications, from design to launch.',
+    about: 'Who I am, how I got here and what I work with.',
+    projects: 'Sample web applications, from design to code.',
+    services: 'Websites, web applications, publishing and support.',
+    contact: 'Tell me what you need with the contact form.',
+    privacy: 'How I handle the data you leave me.',
+  },
   titles: {
     home: 'Samuele Dimatteo',
     about: 'About',

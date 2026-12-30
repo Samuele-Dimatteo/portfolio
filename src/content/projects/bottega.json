@@ -5,11 +5,11 @@
   },
   "summary": {
     "it": "Catalogo e ordini di un negozio.",
-    "en": "A shop’s catalogue and orders."
+    "en": "A shop’s catalog and orders."
   },
   "description": {
     "it": "Il catalogo online di un negozio di quartiere, con ordini da ritirare in bottega.",
-    "en": "The online catalogue of a neighbourhood shop, with orders picked up in store."
+    "en": "The online catalog of a neighborhood shop, with orders picked up in store."
   },
   "features": {
     "it": [
@@ -18,7 +18,7 @@
       "Pagine veloci anche con rete lenta"
     ],
     "en": [
-      "Catalogue updated by the shopkeeper",
+      "Catalog updated by the shopkeeper",
       "Orders with in-store pickup",
       "Fast pages on slow networks"
     ]

@@ -13,7 +13,15 @@ try {
 export default defineConfig({
   site: 'https://example.com',
   adapter: node({ mode: 'standalone' }),
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      serialize(item) {
+        const home = ['/', '/en/'].includes(new URL(item.url).pathname);
+        return home ? item : { ...item, url: item.url.replace(/\/$/, '') };
+      },
+    }),
+  ],
   session: false,
   fonts: [
     {

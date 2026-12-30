@@ -22,6 +22,14 @@ export const it = {
     rights: '© 2026 Samuele Dimatteo. Tutti i diritti riservati.',
     privacy: 'Privacy policy',
   },
+  descriptions: {
+    home: 'Siti e applicazioni web, dal disegno alla messa online.',
+    about: 'Chi sono, il mio percorso e le competenze.',
+    projects: 'Applicazioni web di esempio, dal disegno al codice.',
+    services: 'Siti web, applicazioni web, pubblicazione e assistenza.',
+    contact: 'Raccontami cosa ti serve con il modulo di contatto.',
+    privacy: 'Come tratto i dati che mi lasci.',
+  },
   titles: {
     home: 'Samuele Dimatteo',
     about: 'Chi sono',
