@@ -104,14 +104,14 @@ Dependencies: `astro`, `@astrojs/node`, `@astrojs/react`, `@astrojs/sitemap`, `r
 
 ## Work plan
 
-Version 2.0: rebuilt on the approved design (history of 1.x in git). Status values: to do, in progress, blocked,
+Version 2.1: rebuilt on the approved design (history of 1.x in git). Status values: to do, in progress, blocked,
 awaiting approval, done.
 
 | ID | Major task | Done when | Depends on | Status |
 |---|---|---|---|---|
 | D | Design (P1) | Figma approved | - | done |
 | M1 | Foundation | `check` and `build` pass, both languages and themes work | D | done |
-| M2 | Header, menu, footer | navigation matches Figma with mouse, touch and keyboard | M1 | to do |
+| M2 | Header, menu, footer | navigation matches Figma with mouse, touch and keyboard | M1 | awaiting approval |
 | M3 | Landing | landing matches Figma in all variants | M2 | to do |
 | M4 | Inner pages | About, Projects, Services, Privacy, 404 match Figma | M3 | to do |
 | M5 | Contact | a real message arrives and every form state works | M2 | to do |
@@ -119,7 +119,7 @@ awaiting approval, done.
 | Q1 | Final QA (P3) | Definition of Done met, results in `docs/QA.md` | M1-M6 | to do |
 | R1 | Deploy (P4) | delivery accepted | Q1, server details, real content | to do |
 
-All sub-tasks below are "to do". Every UI sub-task is checked against Figma at 1440, 768 and 390, in both
+M2 sub-tasks are "awaiting approval"; later sub-tasks are "to do". Every UI sub-task is checked against Figma at 1440, 768 and 390, in both
 themes and languages.
 
 ### Rules for all development sub-tasks
