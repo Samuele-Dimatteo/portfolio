@@ -1,251 +1,252 @@
 # Brief: portfolio
 
-Documento unico di requisiti, design e piano. Ogni modifica di progettazione si fa qui.
+Level: L1 (showcase). Public repository: content published on the site may be stored here. No passwords,
+API keys, .env files or other data not meant for the site.
 
-Livello: **L1** (vetrina). Repository pubblico: i contenuti pubblicati sul sito possono stare qui; mai password, chiavi API, file .env, budget o altri dati non destinati al sito.
+## Interview
 
-## Obiettivo
-Da qualsiasi dispositivo, un visitatore capisce chi sono e cosa faccio, vede i miei progetti e riesce a inviarmi un messaggio.
+- Owner: personal project. Project name `portfolio`; wordmark "Samuele Dimatteo".
+- Goal: on any device, a visitor understands who I am and what I do, sees my projects and can send me a message.
+- Audience: anyone, including clients, on desktop, laptop, tablet and phone.
+- Assets: none at the start. Texts, photo, experience and projects come later; use realistic samples until then.
+  Samples carry no visible note on the site and must all be replaced before delivery.
+- Hosting: own server and own domain; details at deploy time.
+- Deadline: as soon as possible, no fixed date.
+- Languages: Italian (default) and English.
+- Analytics: daily visits with history.
 
-## Pubblico
-Chiunque, inclusi i clienti, da desktop, laptop, tablet e telefono.
+## Design
 
-## Pagine
-- **Landing:** hero dinamica (chi sono, cosa faccio), About (informazioni ed esperienza), Projects (3 progetti principali e pulsante "tutti i progetti").
-- **Progetti:** elenco di tutti i progetti.
-- **Contatti:** form di contatto con antispam.
-- **Privacy** (`/privacy`): informativa, collegata da footer e form.
+Approved on 2026-12-30: Figma page "Componenti", both themes, both languages, desktop 1440 and mobile 390.
+Figma is the reference for layout, copy and states. Hidden layers are discarded proposals.
 
-## Componenti comuni
-- **Header:** logo, navbar con pulsante contatto, piccolo pulsante impostazioni (tema chiaro/scuro e lingua).
-- **Footer:** link legali.
+- Colors: blue `#24447F`, accent `#E29D65` (text on it `#1F1F1F`), snow `#FFFAFF`, ink `#1F1F1F`,
+  night `#22324F`, mist `#E8EFFC`, ink soft `#2A2A2A`, accent text `#9A5A24`, error `#B3261E`,
+  error soft `#F2B8B5`. Logo dots: `#3F8A82` light, `#8FD0C8` dark.
+- Type: Figtree for text; JetBrains Mono for page titles and terminal content; the wordmark is a dotted vector
+  drawn from Schibsted Grotesk.
+- Layout: content width 1280 px at most on desktop, 350 px reference on mobile, gap 16 px, radius 24 px
+  (buttons 16 px).
+- Motion: ease `cubic-bezier(0.16, 1, 0.3, 1)`; header fold 550 ms `cubic-bezier(0.7, 0, 0.2, 1)`;
+  language switch 350 ms, theme switch 450 ms. No motion with reduced motion. Logo dots and the floating button
+  follow the approved HTML prototypes (kept outside the repository).
 
-## Scelte
-- Italiano principale, inglese selezionabile.
-- Progetti aggiunti modificando file nel codice, senza CMS.
-- Stack: Astro, React, Tailwind CSS, Tabler Icons, con TypeScript. Altro solo se serve e approvato.
-  (Deroga al Next previsto dalle regole di pianificazione, decisa dal proprietario.)
-- Email del form: all'inizio SMTP Gmail con password per le app; il provider deve essere sostituibile
-  (futura casella sul dominio) cambiando solo la configurazione. Credenziali in variabili d'ambiente.
-- Statistiche: proposta Umami self-hosted (senza cookie, quindi senza banner); da confermare al deploy.
-- Hosting su server proprio con dominio proprio.
+### Navigation
 
-## Contenuti
-Per ora contenuti di esempio realistici; quelli veri arrivano più avanti e vanno sostituiti prima della consegna.
+- From 900 px up: a top bar with wordmark (home), About, Projects, Services, "Contact me", IT/EN and theme
+  switches.
+- After 80 px of scroll the bar folds into a round floating button that opens a 400 px drawer on the right:
+  About, Projects, Services, Contact, then language and theme. Rows have a hover state (accent fill, arrow).
+- Below 900 px: a fixed bottom bar with the wordmark and one button that opens a single menu upwards with the
+  same entries. Rows have a pressed state.
+- The open drawer or menu keeps focus inside, closes with Escape and returns focus to its button.
 
-## Approcci valutati
-- **A. Pagine statiche + un endpoint server (scelto):** veloce e semplice, richiede un processo Node.
-- **B. Tutto generato dal server:** più carico, nessun vantaggio per un portfolio.
-- **C. Tutto statico + servizio esterno per il form:** niente Node, ma dati a terzi e limiti del piano gratuito.
+## Pages
 
-## Architettura
-- Astro con adapter `@astrojs/node` (standalone). Tutte le pagine prerenderizzate, solo `/api/contact` gira sul server.
-- React solo nelle parti interattive: hero, menu impostazioni, form. Il resto in componenti `.astro`.
-- Tailwind CSS tramite `@tailwindcss/vite`. TypeScript strict.
+| Page | Sections |
+|---|---|
+| Landing | Hero terminal window (motto and five-step workflow), About, Projects (3), Services, "Got an idea?", footer |
+| About | Presentation with photo, scroll-driven timeline (3 steps), skills, footer |
+| Projects | Intro, project list, contact block, footer |
+| Services | Intro, three services, "How I work", contact block, footer |
+| Contact | Intro, contact form, footer |
+| Privacy | Intro, text, footer |
+| 404 | Terminal message and link to home, footer |
 
-## Sitemap
-
-| Italiano (predefinito) | Inglese |
+| Italian (default) | English |
 |---|---|
 | `/` | `/en/` |
+| `/chi-sono` | `/en/about` |
 | `/progetti` | `/en/projects` |
+| `/servizi` | `/en/services` |
 | `/contatti` | `/en/contact` |
 | `/privacy` | `/en/privacy` |
 
-Più una pagina 404.
+## Architecture
 
-## Lingue e tema
-- Routing i18n di Astro. Testi dell'interfaccia in `src/i18n/it.ts` ed `en.ts`, con lo stesso tipo: una chiave mancante blocca il controllo dei tipi.
-- Il cambio lingua è un link alla pagina equivalente. Nessun reindirizzamento automatico.
-- Tema: segue il sistema, la scelta manuale è salvata in `localStorage` e applicata prima del primo disegno (niente lampeggio).
+Stack: TypeScript (strict), Astro 7 (Node >= 22.23.4), React, Tailwind CSS, Tabler Icons.
 
-## Dati dei progetti
-Content collection di Astro, un file per progetto:
-- titolo e descrizione in `it` ed `en`
-- tag tecnologie, immagine con testo alternativo, link al sito e al codice (facoltativi)
-- `order` (numero) e `featured` (sì/no)
+- Astro with `@astrojs/node` (standalone). All pages are prerendered; only `/api/contact` runs on the server.
+  Rejected: full server rendering (more load, no benefit) and static only with an external form service
+  (third-party data, free tier limits).
+- React only for interactive parts: site menu, contact form. Everything else in `.astro` components with small
+  scripts.
+- Tailwind CSS through `@tailwindcss/vite`. Fonts self-hosted.
+- No CMS, blog, login, project detail pages or site database.
+- Interface texts in `src/i18n/it.ts` and `en.ts` with a shared type. The language switch links to the
+  equivalent page. No automatic redirect.
+- The theme follows the system; a manual choice is stored in `localStorage` and applied before first paint.
+- Projects: content collection, one file per project: `title`, `description`, `features`, `imageAlt` as
+  `{ it, en }`; `tags`; `image`; optional `url`; `order`; `featured`.
+- Contact form: name, email, message, privacy acknowledgement; JSON `POST /api/contact`; requires JavaScript.
+  Server validation with length limits, hidden honeypot, per-IP rate limit in memory. Sent with `nodemailer`
+  using `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`; changing provider changes only these.
+  The visitor address goes in `Reply-To`. Messages are not stored.
+- SEO: title and description per page, one `h1`, real links, `hreflang`, sitemap, `robots.txt`.
+- Analytics: self-hosted Umami proposed (no cookies, no banner); confirmed at deploy time, then added to the
+  privacy notice.
 
-La landing mostra i primi 3 `featured` in ordine di `order`. La pagina progetti li mostra tutti.
-Il clic su un progetto apre il suo link esterno, se c'è. Non ci sono pagine di dettaglio.
-
-## Form di contatto
-Campi: nome, email, messaggio, presa visione dell'informativa. Invio in JSON a `POST /api/contact`.
-- Validazione sul server (Zod di Astro) con limiti di lunghezza.
-- Antispam: campo trappola nascosto e limite di invii per IP in memoria.
-- Invio con `nodemailer`. Variabili: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`.
-  Cambiare provider significa cambiare solo queste variabili.
-- Il mittente è la casella SMTP, l'email del visitatore va in `Reply-To`.
-- Stati visibili: invio in corso, riuscito, errore. In caso di errore il testo scritto resta nel form.
-- Il server non salva i messaggi. Il form richiede JavaScript.
-
-## Contenuti di esempio
-Progetti e testi inventati ma realistici, con nota "esempio". I contenuti veri destinati al sito possono stare nel repository; i segreti mai.
-
-## SEO
-Titolo e descrizione per pagina, `hreflang`, `@astrojs/sitemap`, `robots.txt`.
-
-## Verifica (L1)
-- `astro check` e build senza errori.
-- Un test automatico su validazione e antispam del form.
-- Controllo manuale su mobile e desktop, tastiera, Lighthouse 90+.
-- Invio reale di un'email prima della consegna.
-
-## Dipendenze
-`astro`, `@astrojs/node`, `@astrojs/react`, `@astrojs/sitemap`, `react`, `react-dom`, `tailwindcss`,
-`@tailwindcss/vite`, `@tabler/icons-react`, `nodemailer`, `typescript@^6`, `@astrojs/check`,
+Dependencies: `astro`, `@astrojs/node`, `@astrojs/react`, `@astrojs/sitemap`, `react`, `react-dom`,
+`tailwindcss`, `@tailwindcss/vite`, `@tabler/icons-react`, `nodemailer`, `typescript@^6`, `@astrojs/check`,
 `@types/node`, `@types/react`, `@types/react-dom`, `@types/nodemailer`.
 
-## Rimandato
-- Aspetto grafico e animazioni della hero: fase di design.
-- Statistiche (proposta Umami), server, dominio, proxy e HTTPS: fase di deploy.
-  L'informativa privacy va aggiornata quando si sceglie lo strumento di statistiche.
+## Decisions
 
-## Fuori ambito
-CMS, blog, login, pagine di dettaglio dei progetti, database del sito.
+- Astro instead of Next for this L1 site.
+- One public repository holds code and published content.
+- The terminal window replaced the isometric laptop; `@lucasmarkes/hairline` is no longer used.
+- Contact is its own page; the landing ends with a call to action.
+- All site copy uses the first person singular; the plural wording in the Figma hero is rewritten in code.
+- Landing order: hero, About, Projects, Services, "Got an idea?", footer.
+- No cookie policy: the site uses no cookies.
 
-## Piano di implementazione
+## Work plan
 
-**Obiettivo:** portfolio Astro bilingue con form di contatto, come descritto sopra.
-**Stack:** TypeScript strict, Astro 7 (Node >= 22.23.4), React, Tailwind CSS, Tabler Icons, nodemailer, `node:test`.
+Version 2.0: rebuilt on the approved design (history of 1.x in git). Status values: to do, in progress, blocked,
+awaiting approval, done.
 
-### Vincoli globali
-- Valgono tutte le sezioni sopra: URL, variabili d'ambiente, dipendenze, contenuti di esempio.
-- Variabili SMTP lette a runtime da `process.env`, mai da `import.meta.env` (finirebbero nella build).
-- Nessuna dipendenza fuori elenco senza approvazione.
-- `.env` non viene caricato da solo in `process.env`: in sviluppo `astro.config.mjs` chiama `process.loadEnvFile()`
-  (ignorando il file mancante); il server costruito parte con `node --env-file=.env` o variabili del servizio.
-- I file importati dai test usano da `astro:*` solo `import type`; gli import relativi hanno l'estensione `.ts`.
-- Per ogni subtask: implementa, verifica, commit e push, mini report.
+| ID | Major task | Done when | Depends on | Status |
+|---|---|---|---|---|
+| D | Design (P1) | Figma approved | - | done |
+| M1 | Foundation | `check` and `build` pass, both languages and themes work | D | to do |
+| M2 | Header, menu, footer | navigation matches Figma with mouse, touch and keyboard | M1 | to do |
+| M3 | Landing | landing matches Figma in all variants | M2 | to do |
+| M4 | Inner pages | About, Projects, Services, Privacy, 404 match Figma | M3 | to do |
+| M5 | Contact | a real message arrives and every form state works | M2 | to do |
+| M6 | SEO | metadata, `hreflang`, sitemap and robots verified | M4, M5 | to do |
+| Q1 | Final QA (P3) | Definition of Done met, results in `docs/QA.md` | M1-M6 | to do |
+| R1 | Deploy (P4) | delivery accepted | Q1, server details, real content | to do |
 
-### Stato
-Stati: da fare, in corso, bloccato, fatto. Avanzamento: 0 di 11.
+All sub-tasks below are "to do". Every UI sub-task is checked against Figma at 1440, 768 and 390, in both
+themes and languages.
 
-| ID | Subtask | Stato |
-|---|---|---|
-| D1 | User flow e design system | da fare |
-| D2 | Mockup, stati e breakpoint | da fare |
-| T1 | Setup progetto | da fare |
-| T2 | Layout, lingue, tema | da fare |
-| T3 | Dati e pagina progetti | da fare |
-| T4 | Landing | da fare |
-| T5 | API di contatto | da fare |
-| T6 | Pagina contatti | da fare |
-| T7 | Privacy, 404, SEO | da fare |
-| Q1 | QA | da fare |
-| R1 | Deploy e consegna | da fare |
+### Rules for all development sub-tasks
 
-### M1. Design (fase 2)
+- SMTP variables are read at runtime from `process.env`, never from `import.meta.env`.
+- `.env` is not loaded into `process.env` automatically: `astro.config.mjs` calls `process.loadEnvFile()` in
+  development (ignoring a missing file); the built server starts with `node --env-file=.env` or service variables.
+- Files imported by tests use only `import type` from `astro:*`; relative imports carry the `.ts` extension.
+- No dependency outside the list without approval.
+- Check the current official documentation before using an Astro or Tailwind API.
 
-#### D1. User flow e design system
-- **Obiettivo e requisiti:** decidere insieme logo, colori e font; token per tema chiaro e scuro; componenti con stati.
-- **Dipendenze:** piano approvato. **Tecnologie:** Figma.
-- **Accettazione:** flussi "vede i progetti" e "invia un messaggio" disegnati; token e componenti approvati.
-- **Verifica:** contrasto AA in entrambi i temi. **Rischi:** font o immagini senza licenza.
+### M1 Foundation
 
-#### D2. Mockup, stati e breakpoint
-- **Obiettivo e requisiti:** le 4 pagine e la 404 a 360, 768 e 1440 px; hero animata; stati del form (vuoto, errore, invio, riuscito, fallito); menu mobile e impostazioni.
-- **Dipendenze:** D1. **Tecnologie:** Figma.
-- **Accettazione:** approvazione di tutte le schermate. **Verifica:** revisione insieme, anche con i testi inglesi.
-- **Rischi:** animazione troppo pesante per i telefoni.
+#### T1.1 Project setup
+- Goal: Astro with Node adapter, React, Tailwind, sitemap; `.env.example` with names only; professional README.
+- Depends: D. Tech: Astro, Tailwind, React.
+- Accept: `npm run check && npm run build` pass; a `.env` value is readable in an endpoint.
+- Test: same commands and a temporary variable check. Risk: recent API changes.
 
-### M2. Sviluppo (fase 3)
+#### T1.2 Tokens, fonts, theme
+- Goal: Figma variables as CSS tokens, self-hosted fonts, light and dark without flash.
+- Depends: T1.1. Tech: Tailwind, Astro fonts.
+- Accept: theme follows the system, manual choice persists, no errors with storage blocked.
+- Test: manual, including blocked storage. Risk: theme flash.
 
-#### T1. Setup progetto
-- **Obiettivo e requisiti:** progetto Astro con adapter Node, React, Tailwind, sitemap; token di D1; `.gitignore` con `.env`; `.env.example` senza valori.
-- **File:** `package.json`, `astro.config.mjs`, `tsconfig.json`, `src/styles/global.css`.
-- **Produce:** script `dev`, `build`, `check` (`astro check`), `test` (`node --test "tests/**/*.test.ts"`).
-- **Dipendenze:** D2. **Tecnologie:** Astro, Tailwind, React.
-- **Accettazione:** `npm run check && npm run build` senza errori; in sviluppo una variabile di `.env` è leggibile da `process.env` in un endpoint.
-- **Verifica:** stessi comandi e prova temporanea della variabile.
-- **Rischi:** versioni recenti con API cambiate: controllare la documentazione ufficiale.
+#### T1.3 Languages and base layout
+- Goal: IT/EN routes, `t(lang)`, `<Base lang route? title description>`; without `route` (404) the language
+  switch goes home and there is no `hreflang`.
+- Depends: T1.1. Tech: Astro i18n.
+- Accept: each route exists in both languages and the switch reaches its equivalent.
+- Test: `node --test` on the route map; manual. Risk: missing translation, caught by the shared type.
 
-#### T2. Layout, lingue, tema
-- **Obiettivo e requisiti:** header (logo, navbar, pulsante contatto, impostazioni), footer, menu mobile, routing IT/EN, tema.
-- **File:** `src/i18n/{index,it,en}.ts`, `src/layouts/Base.astro`, `src/components/{Header,Footer}.astro`, `src/components/SettingsMenu.tsx`.
-- **Produce:** `type Lang = 'it' | 'en'`; `type RouteKey = 'home' | 'projects' | 'contact' | 'privacy'`; `routes: Record<RouteKey, Record<Lang, string>>`; `t(lang: Lang): Dict` (`en.ts` tipizzato come `it.ts`); `<Base lang route? title description>` (senza `route`, come nella 404, il cambio lingua porta alla home e non c'è `hreflang`).
-- **Tema:** chiave `localStorage` `theme` (`light` | `dark`), classe `dark` su `<html>`, script inline nell'head. Se `localStorage` è bloccato segue il sistema senza errori.
-- **Dipendenze:** T1. **Tecnologie:** Astro i18n, React.
-- **Accettazione:** cambio lingua porta alla pagina equivalente; tema persiste senza lampeggio; tutto usabile da tastiera.
-- **Verifica:** `npm run check`; prova manuale, anche con lo storage bloccato. **Rischi:** lampeggio del tema.
+### M2 Header, menu, footer
 
-#### T3. Dati e pagina progetti
-- **Obiettivo e requisiti:** collection con 4-5 progetti di esempio e pagina elenco in due lingue.
-- **File:** `src/content.config.ts`, `src/content/projects/*.json`, `src/lib/projects.ts`, `src/components/ProjectCard.astro`, `src/components/pages/ProjectsPage.astro`, `src/pages/progetti.astro`, `src/pages/en/projects.astro`, `tests/projects.test.ts`.
-- **Schema:** `title`, `description`, `imageAlt`: `{ it, en }`; `tags: string[]`; `image`; `url?`, `repo?`; `order: number`; `featured: boolean`.
-- **Produce:** `sortByOrder(list)`, `pickFeatured(list)` (primi 3 `featured` per `order`); `<ProjectCard project lang>`.
-  `src/lib/projects.ts` contiene solo funzioni pure; `getCollection` sta nelle pagine.
-- **Dipendenze:** T2. **Tecnologie:** content collections.
-- **Accettazione:** tutti i progetti in ordine; link assenti non mostrati.
-- **Verifica:** test `pickFeatured returns first three featured by order`: con 4 featured in ordine sparso e 1 no, restituisce gli `order` 1, 2, 3.
-- **Rischi:** immagini pesanti: usare `astro:assets`.
+#### T2.1 Desktop header, floating button, drawer
+- Goal: navigation from 900 px up as described above, dotted wordmark and floating button.
+- Depends: M1. Tech: Astro, React, Tabler Icons, canvas or SVG.
+- Accept: fold and reverse at 80 px; focus trap, Escape, focus return; static with reduced motion.
+- Test: mouse, keyboard, reduced motion. Risk: cost of the dot animation on weak devices.
 
-#### T4. Landing
-- **Obiettivo e requisiti:** hero animata, About con esperienza, 3 progetti e pulsante verso l'elenco.
-- **File:** `src/components/Hero.tsx`, `src/components/pages/HomePage.astro`, `src/pages/index.astro`, `src/pages/en/index.astro`.
-- **Dipendenze:** T3. **Tecnologie:** React (solo hero).
-- **Accettazione:** fedele a D2; testo della hero leggibile senza JavaScript; animazione ferma con `prefers-reduced-motion`.
-- **Verifica:** confronto con Figma ai 3 breakpoint; prova senza JavaScript e con movimento ridotto.
-- **Rischi:** hero che abbassa Lighthouse.
+#### T2.2 Mobile bar and menu
+- Goal: bottom bar and single upward menu below 900 px.
+- Depends: M1. Tech: React.
+- Accept: 44 px targets, safe area respected, content and footer never hidden behind the bar.
+- Test: 390 and 360 px, keyboard, one real phone. Risk: browser toolbars covering the bar.
 
-#### T5. API di contatto
-- **Obiettivo e requisiti:** `POST /api/contact` con validazione, antispam e invio email.
-- **File:** `src/lib/contact.ts`, `src/lib/mail.ts`, `src/pages/api/contact.ts` (`prerender = false`), `tests/contact.test.ts`.
-- **Produce:**
-  - `createRateLimiter(max: number, windowMs: number, now?: () => number): (key: string) => boolean`
-  - `handleContact(body: unknown, ip: string, deps: { allow(ip: string): boolean; send(m: Message): Promise<void> }): Promise<{ status: 200 | 400 | 429 | 502 }>`
-  - `type Message = { name: string; email: string; message: string }`; `sendMail(m: Message): Promise<void>`
-- **Endpoint:** se il JSON non si legge, passa `null` a `handleContact`.
-- **Regole:** campi `name` 1-100 senza a capo, `email` valida fino a 254, `message` 10-5000, `privacy: true`, trappola `website`. Trappola compilata: 200 senza invio. Limite: 5 invii ogni 10 minuti per IP. `SMTP_PORT` 465 usa TLS implicito.
-- **Dipendenze:** T1. **Tecnologie:** Zod (`astro/zod`), nodemailer.
-- **Accettazione e verifica** (`npm test`):
-  - dati validi: 200 e `send` chiamato una volta
-  - corpo `null` o non valido, nome con a capo, messaggio di 9 caratteri, `privacy` falso: 400, nessun invio
-  - `website` compilato: 200, nessun invio
-  - sesto invio in 10 minuti: 429; dopo la finestra torna 200
-  - `send` che fallisce, anche per variabili mancanti: 502
-- **Rischi:** dietro un proxy l'IP può risultare uguale per tutti (da configurare in R1).
+#### T2.3 Footer
+- Goal: copyright and privacy link.
+- Depends: M1. Tech: Astro. Accept: matches Figma. Test: visual. Risk: none significant.
 
-#### T6. Pagina contatti
-- **Obiettivo e requisiti:** form con etichette, errori per campo, link all'informativa, stati di D2.
-- **File:** `src/components/ContactForm.tsx`, `src/components/pages/ContactPage.astro`, `src/pages/contatti.astro`, `src/pages/en/contact.astro`.
-- **Dipendenze:** T2, T5. **Tecnologie:** React, `fetch`.
-- **Accettazione:** pulsante disattivato durante l'invio; su errore o rete assente il testo resta; messaggi nella lingua della pagina e annunciati ai lettori di schermo; avviso se JavaScript è disattivato.
-- **Verifica:** prova manuale di ogni stato, doppio clic e rete spenta. **Rischi:** senza SMTP si vede solo l'errore: per provare il successo serve un account di test.
+### M3 Landing
 
-#### T7. Privacy, 404, SEO
-- **Obiettivo e requisiti:** informativa IT/EN (bozza, non è consulenza legale), 404, titoli, descrizioni, `hreflang`, sitemap, `robots.txt`.
-- **File:** `src/components/pages/PrivacyPage.astro`, `src/pages/privacy.astro`, `src/pages/en/privacy.astro`, `src/pages/404.astro`, `public/robots.txt`.
-- **Dipendenze:** T3, T4, T6. **Tecnologie:** `@astrojs/sitemap`.
-- **Accettazione:** 404 bilingue; ogni pagina ha titolo e descrizione, e `hreflang` (esclusa la 404); sitemap generata.
-- **Verifica:** build e controllo dell'HTML. **Rischi:** dominio non ancora noto: `site` provvisorio, da cambiare in R1.
+#### T3.1 Hero terminal
+- Goal: terminal window with motto (the page `h1`) and five-step workflow.
+- Depends: M2. Tech: Astro, CSS, small script for typing and cursor.
+- Accept: text present without JavaScript and for screen readers; static with reduced motion.
+- Test: no JavaScript, reduced motion, screen reader. Risk: large motto overflowing on narrow screens.
 
-### M3. QA (fase 4)
+#### T3.2 Project data
+- Goal: collection with sample projects, `sortByOrder`, `pickFeatured`.
+- Depends: M1. Tech: content collections, `astro:assets`.
+- Accept: the landing gets the first 3 featured by `order`; missing links are not shown.
+- Test: `pickFeatured` with unordered input returns orders 1, 2, 3. Risk: heavy images.
 
-#### Q1. QA
-- **Obiettivo e requisiti:** tutta la checklist "Definition of Done" di PLANNER.md, con report.
-- **Dipendenze:** T1-T7. **Tecnologie:** Lighthouse, `npm audit`, browser.
-- **Accettazione:** almeno 90% dei criteri superati, nessun problema critico, Lighthouse 90+.
-- **Verifica:** Chrome, Firefox, Safari (dove disponibile), mobile; invio reale di un'email.
-- **Rischi:** password per le app non ancora creata.
+#### T3.3 Landing sections
+- Goal: About, Projects, Services, "Got an idea?".
+- Depends: T3.2. Tech: Astro, Tailwind.
+- Accept: section order as in "Pages"; links reach the right pages.
+- Test: visual and link check. Risk: placeholders left in place.
 
-### M4. Deploy e consegna (fase 5)
+### M4 Inner pages
 
-#### R1. Deploy e consegna
-- **Obiettivo e requisiti:** anteprima, poi produzione sul server: Node, processo persistente, proxy, HTTPS, variabili, statistiche, contenuti veri, istruzioni e manutenzione.
-- **Dipendenze:** Q1, dati di server e dominio, contenuti veri. **Tecnologie:** da decidere con il server.
-- **Accettazione:** sito online in HTTPS, email ricevuta, limite invii basato sull'IP reale, nessun contenuto di esempio.
-- **Verifica:** prova dal dominio pubblico. **Rischi:** server senza Node adatto o senza risorse per Umami.
+#### T4.1 About
+- Goal: presentation, scroll-driven timeline, skills.
+- Depends: M3. Tech: Astro, CSS sticky, small script.
+- Accept: the timeline never traps page scroll; all steps visible without JavaScript and with reduced motion.
+- Test: wheel, touch, keyboard, reduced motion. Risk: uneven behaviour across browsers.
 
-### Decisioni
-Scelte e motivi sono nelle sezioni "Scelte" e "Approcci valutati".
+#### T4.2 Projects and Services
+- Goal: project list, services, "How I work", contact block.
+- Depends: T3.2. Tech: Astro. Accept: all projects in order. Test: visual and link check.
+- Risk: none significant.
 
-- Piano approvato; fase in corso: 2 (design).
-- Esecuzione: per ogni subtask sotto-agenti in parallelo, quanti ne servono (massimo 5), ciascuno su file
-  o parti distinte; un subtask alla volta. Revisore sempre alla fine.
+#### T4.3 Privacy and 404
+- Goal: privacy draft IT/EN (not legal advice), terminal 404.
+- Depends: M2. Tech: Astro. Accept: unknown URLs return status 404. Test: build and request.
+- Risk: owner data still missing in the privacy text.
 
-## Questioni aperte
-- Testi, foto, esperienza e progetti veri.
-- Logo, colori, font: da decidere insieme in fase di design.
-- Dettagli di server e dominio: in fase di deploy.
-- Conferma di Umami e risorse necessarie sul server (al deploy).
-- Scadenza: il prima possibile, senza data fissa.
+### M5 Contact
+
+#### T5.1 Contact API
+- Goal: `POST /api/contact` with validation, spam protection and delivery.
+- Depends: T1.1. Tech: Zod (`astro/zod`), nodemailer.
+- Requirements: `name` 1-100 without line breaks, `email` valid up to 254, `message` 10-5000,
+  `privacy: true`, honeypot `website` (filled: 200, nothing sent); 5 sends per 10 minutes per IP;
+  port 465 uses implicit TLS; invalid JSON reaches the handler as `null`.
+- Accept and test (`npm test`): valid data 200 and one send; invalid body 400 and no send; honeypot 200 and
+  no send; sixth send 429, then 200 after the window; failing send or missing variables 502.
+- Risk: behind a proxy visitors may share one IP (handled in R1).
+
+#### T5.2 Contact page and form
+- Goal: states from Figma: empty, errors, filled, sending, sent, send failed.
+- Depends: T5.1, M2. Tech: React, `fetch`.
+- Accept: button disabled while sending; text kept on failure; messages announced to screen readers; notice
+  when JavaScript is off.
+- Test: every state, double click, network off. Risk: real delivery needs an SMTP app password.
+
+### M6 SEO
+
+#### T6.1 Metadata
+- Goal: titles, descriptions, `hreflang`, sitemap, `robots.txt`.
+- Depends: M4, M5. Tech: `@astrojs/sitemap`. Accept: present on every page, `hreflang` except 404.
+- Test: inspect the built HTML. Risk: domain unknown; provisional `site` value until R1.
+
+### Q1 Final QA
+- Goal: the Definition of Done. Depends: M1-M6. Tech: Lighthouse, `npm audit`, browsers.
+- Accept: at least 90% of criteria, no critical issue, Lighthouse 90+.
+- Test: Chrome, Firefox, Safari where available, mobile; one real email. Risk: app password missing.
+
+### R1 Deploy and handoff
+- Goal: preview, then production with persistent process, proxy, HTTPS, variables, analytics, real content,
+  instructions.
+- Depends: Q1, server and domain, real content. Tech: decided with the server.
+- Accept: online over HTTPS, email received, rate limit uses the real IP, no sample content.
+- Test: from the public domain. Risk: server without a suitable Node version.
+
+## Open questions
+
+- Real texts, photo, experience, skills and projects.
+- Privacy data: date, address, retention period, providers.
+- Server and domain details.
+- Umami confirmation and server resources.
