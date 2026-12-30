@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme {
+  --color-blue: #24447f;
+  --color-night: #22324f;
+  --color-accent: #e29d65;
+  --color-snow: #fffaff;
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #2a2a2a;
+  --color-mist: #e8effc;
+  --color-logo-dot-light: #3f8a82;
+  --color-logo-dot-dark: #8fd0c8;
+  --radius-general: 24px;
+  --radius-button: 16px;
+  --container-content: 1280px;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-jetbrains);
+  --color-page: light-dark(#fffaff, #1f1f1f);
+  --color-text: light-dark(#1f1f1f, #fffaff);
+  --color-hero: light-dark(#24447f, #22324f);
+  --color-surface: light-dark(#e8effc, #2a2a2a);
+  --color-accent-text: light-dark(#9a5a24, #e29d65);
+  --color-error: light-dark(#b3261e, #f2b8b5);
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-text;
+  }
+}
