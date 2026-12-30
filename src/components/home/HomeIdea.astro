@@ -1,0 +1,23 @@
+---
+import { pathFor, t, type Lang } from '../../i18n/index.ts';
+import copy from '../../i18n/views/home.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = copy[lang].idea;
+---
+
+<section class="flex min-h-[min(844px,100svh)] flex-col justify-center bg-surface py-16 desk:min-h-[900px]">
+  <div class="wrap flex flex-col gap-8 desk:gap-12">
+    <h2 class="font-mono text-[length:min(3rem,12.3vw)] leading-[1.25] font-extrabold tracking-[-0.025em] desk:text-8xl desk:leading-[1.25]">
+      {text.title[0]}<br />{text.title[1]}
+    </h2>
+    <div class="flex flex-col gap-6 desk:flex-row desk:items-center desk:justify-between">
+      <p class="text-lg leading-7 desk:text-2xl desk:leading-8">{text.text}</p>
+      <a class="btn shrink-0" href={pathFor('contact', lang)}>{t(lang).nav.contactMe} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

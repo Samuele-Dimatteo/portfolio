@@ -1,6 +1,10 @@
 ---
-import PageHero from '../components/ui/PageHero.astro';
-import { t, type Lang } from '../i18n/index.ts';
+import HomeAbout from '../components/home/HomeAbout.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomeIdea from '../components/home/HomeIdea.astro';
+import HomeProjects from '../components/home/HomeProjects.astro';
+import HomeServices from '../components/home/HomeServices.astro';
+import type { Lang } from '../i18n/index.ts';
 
 interface Props {
   lang: Lang;
@@ -10,5 +14,9 @@ const { lang } = Astro.props;
 ---
 
 <main>
-  <PageHero title={t(lang).titles.home} />
+  <HomeHero lang={lang} />
+  <HomeAbout lang={lang} />
+  <HomeProjects lang={lang} />
+  <HomeServices lang={lang} />
+  <HomeIdea lang={lang} />
 </main>
