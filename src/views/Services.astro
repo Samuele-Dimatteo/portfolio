@@ -1,14 +1,53 @@
 ---
+import ContactBand from '../components/ui/ContactBand.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import { t, type Lang } from '../i18n/index.ts';
+import copy from '../i18n/views/services.ts';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const text = copy[lang];
 ---
 
 <main>
-  <PageHero title={t(lang).titles.services} />
+  <PageHero title={t(lang).titles.services} lead={text.lead} />
+  <div class="wrap divide-y divide-text/15 py-16 desk:py-24">
+    {
+      text.services.map((service) => (
+        <section class="grid gap-4 py-8 first:pt-0 last:pb-0 desk:grid-cols-[448fr_752fr] desk:items-start desk:gap-20 desk:py-16">
+          <h2 class="text-3xl leading-9 font-bold tracking-[-0.025em] desk:text-5xl desk:leading-[1.2]">{service.title}</h2>
+          <div class="flex flex-col gap-6">
+            <p class="max-w-2xl text-base leading-6 opacity-80 desk:text-xl desk:leading-7">{service.description}</p>
+            <ul class="arrow-list">
+              {service.includes.map((item) => (
+                <li class="border-text/15 text-base last:border-b-0">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <section class="bg-band py-16 text-snow desk:py-24">
+    <div class="wrap flex flex-col gap-8 desk:gap-16">
+      <h2 class="font-mono text-3xl leading-9 font-extrabold tracking-[-0.025em] desk:text-6xl desk:leading-15">{text.howTitle}</h2>
+      <ol class="grid gap-6 md:grid-cols-2 desk:grid-cols-5 desk:gap-8">
+        {
+          text.steps.map((step, index) => (
+            <li class="flex min-w-0 flex-col gap-2 desk:gap-4">
+              <h3 class="flex gap-3 font-mono text-xl leading-7 font-extrabold">
+                <span class="text-accent" aria-hidden="true">{index}</span>
+                {step.name}
+              </h3>
+              <p class="text-base leading-6 opacity-80">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <ContactBand lang={lang} />
 </main>
