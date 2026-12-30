@@ -1,0 +1,276 @@
+---
+import type about from '../../i18n/views/about.ts';
+
+interface Props {
+  text: typeof about.it;
+}
+
+const { text } = Astro.props;
+const total = String(text.steps.length).padStart(2, '0');
+---
+
+<section class="timeline">
+  <div class="stage py-6 desk:py-16">
+    <div class="wrap head flex items-end justify-between gap-4">
+      <h2 class="font-mono text-2xl leading-8 font-extrabold desk:text-6xl desk:leading-none desk:tracking-[-0.025em]">{text.journey}</h2>
+      <p class="controls items-center gap-6 font-mono">
+        <span class="hidden leading-6 text-text/65 min-[64rem]:inline">{text.hint} <span aria-hidden="true">↓</span></span>
+        <span class="text-sm leading-5 font-extrabold whitespace-nowrap text-accent-text desk:text-xl desk:leading-7" aria-hidden="true">
+          <span data-current>01</span> / {total}
+        </span>
+      </p>
+    </div>
+
+    <ol class="wrap controls progress grid-cols-3 gap-2 desk:gap-4">
+      {
+        text.steps.map((step, index) => (
+          <li class="min-w-0">
+            <button type="button" class="step flex w-full cursor-pointer flex-col gap-1.5 text-left desk:gap-3" aria-current={index === 0 ? 'step' : undefined} data-done={index === 0 ? '' : undefined}>
+              <span class="block h-1.5 overflow-hidden rounded-full bg-text/12" aria-hidden="true">
+                <span class="fill block h-full bg-accent" />
+              </span>
+              <span class="label flex gap-3 text-sm leading-5 desk:text-base desk:leading-6">
+                <span class="year font-mono font-extrabold">{step.year}</span>
+                <span class="sr-only font-bold desk:not-sr-only desk:truncate">{step.title}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="wrap panels">
+      {
+        text.steps.map((step, index) => (
+          <article class="card rounded-general bg-card p-6 text-snow" data-active={index === 0 ? '' : undefined}>
+            <h3 class="title flex flex-col gap-1 desk:gap-2">
+              <span class="big-year font-mono font-extrabold tracking-[-0.025em] text-accent">{step.year}</span>
+              <span class="text-2xl leading-8 font-bold tracking-[-0.025em] desk:text-4xl desk:leading-10">{step.title}</span>
+              <span class="font-mono text-sm leading-5 font-normal text-snow/55 desk:text-base desk:leading-6">{step.role}</span>
+            </h3>
+            <p class="leading-6 text-snow/80 desk:text-xl desk:leading-7">{step.text}</p>
+            <ul class="arrow-list">
+              {step.items.map((item) => (
+                <li class="border-snow/18 py-2.5 last:border-b-0 desk:py-3">{item}</li>
+              ))}
+            </ul>
+            <ul class="flex flex-wrap gap-2">
+              {step.tags.map((tag) => (
+                <li class="tag rounded-button py-1.5 desk:text-base desk:leading-6">{tag}</li>
+              ))}
+            </ul>
+            <div class="image rounded-button bg-blue p-2 text-center font-mono text-sm text-snow/70 desk:text-base" aria-hidden="true">
+              <span class="desk:hidden">{text.workImage}</span>
+              <span class="hidden desk:inline">{text.workImagePeriod}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .controls {
+    display: none;
+  }
+  .stage,
+  .panels {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .title {
+    order: -2;
+  }
+  .image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: -1;
+    height: 279px;
+    flex: none;
+  }
+  .big-year {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .arrow-list > li::before {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+  }
+
+  .timeline[data-pinned] {
+    height: 250vh;
+    height: 250svh;
+  }
+  [data-pinned] .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    justify-content: safe center;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  [data-pinned] .stage > * {
+    flex: none;
+  }
+  [data-pinned] .head .controls {
+    display: flex;
+  }
+  [data-pinned] .progress {
+    display: grid;
+  }
+  [data-pinned] .stage > .panels {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 700px;
+  }
+  [data-pinned] .card {
+    grid-area: 1 / 1;
+    min-height: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-out-soft);
+  }
+  [data-pinned] .card[data-active] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  [data-pinned] .image {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 3.5rem;
+    max-height: 360px;
+  }
+
+  .step {
+    position: relative;
+  }
+  .step::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+  .fill {
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.35s var(--ease-out-soft);
+  }
+  [data-done] .fill {
+    scale: 1 1;
+  }
+  .label {
+    color: color-mix(in srgb, currentColor 65%, transparent);
+  }
+  [aria-current] .label {
+    color: var(--color-text);
+  }
+  [aria-current] .year {
+    color: var(--color-accent-text);
+  }
+
+  @media (min-width: 56.25rem) {
+    .stage {
+      gap: 2.5rem;
+    }
+    .panels {
+      gap: 1.5rem;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: minmax(0, 608fr) minmax(0, 520fr);
+      grid-template-rows: repeat(4, auto);
+      align-content: space-between;
+      column-gap: 3.5rem;
+      row-gap: 1.75rem;
+      padding: 3rem;
+    }
+    .card > * {
+      grid-column: 1;
+    }
+    .card > .image {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      height: auto;
+      min-height: 494px;
+      max-height: none;
+    }
+    .big-year {
+      font-size: 6rem;
+    }
+
+    [data-pinned] .stage {
+      gap: clamp(1rem, calc(12svh - 68px), 2.5rem);
+      padding-block: clamp(1rem, calc(20svh - 116px), 4rem);
+    }
+    [data-pinned] .stage > .panels {
+      flex: none;
+      max-height: none;
+    }
+    [data-pinned] .card {
+      row-gap: clamp(0.75rem, 3.1svh, 1.75rem);
+      padding-block: clamp(1.25rem, calc(12svh - 60px), 3rem);
+    }
+    [data-pinned] .card > .image {
+      min-height: clamp(15rem, 54.8svh, 494px);
+      max-height: none;
+    }
+    [data-pinned] .big-year {
+      font-size: clamp(3rem, 10.6svh, 6rem);
+    }
+  }
+</style>
+
+<script>
+  const timeline = document.querySelector<HTMLElement>('.timeline')!;
+  const stage = timeline.querySelector<HTMLElement>('.stage')!;
+  const cards = [...timeline.querySelectorAll<HTMLElement>('.card')];
+  const steps = [...timeline.querySelectorAll<HTMLButtonElement>('.step')];
+  const current = timeline.querySelector<HTMLElement>('[data-current]')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const distance = () => timeline.offsetHeight - stage.offsetHeight;
+  let active = 0;
+
+  const update = () => {
+    if (!timeline.hasAttribute('data-pinned')) return;
+    const progress = -timeline.getBoundingClientRect().top / distance();
+    const index = Math.max(0, Math.min(steps.length - 1, Math.floor(progress * steps.length)));
+    if (index === active) return;
+    active = index;
+    steps.forEach((step, i) => {
+      step.toggleAttribute('data-done', i <= index);
+      if (i === index) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+      cards[i].toggleAttribute('data-active', i === index);
+    });
+    current.textContent = String(index + 1).padStart(2, '0');
+  };
+
+  const overflows = (el: HTMLElement) => el.scrollHeight > el.clientHeight + 1;
+
+  const fit = () => {
+    timeline.toggleAttribute('data-pinned', !reduced.matches);
+    if (!reduced.matches && (overflows(stage) || cards.some(overflows))) timeline.removeAttribute('data-pinned');
+    update();
+  };
+
+  steps.forEach((step, index) =>
+    step.addEventListener('click', () => {
+      const top = timeline.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top + (distance() * (index + 0.5)) / steps.length, behavior: 'smooth' });
+    }),
+  );
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', fit);
+  reduced.addEventListener('change', fit);
+  document.fonts.ready.then(fit);
+  fit();
+</script>

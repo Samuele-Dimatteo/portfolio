@@ -1,14 +1,52 @@
 ---
-import PageHero from '../components/ui/PageHero.astro';
+import Timeline from '../components/about/Timeline.astro';
 import { t, type Lang } from '../i18n/index.ts';
+import about from '../i18n/views/about.ts';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const text = about[lang];
 ---
 
 <main>
-  <PageHero title={t(lang).titles.about} />
+  <section class="bg-hero py-12 text-snow desk:pt-38 desk:pb-24">
+    <div class="wrap flex flex-col gap-4 desk:grid desk:grid-cols-[2fr_3fr] desk:grid-rows-[1fr_auto_auto_1fr] desk:gap-x-10 desk:gap-y-7 min-[75rem]:gap-x-20">
+      <h1 class="font-mono text-5xl leading-none font-extrabold tracking-[-0.025em] desk:col-start-2 desk:row-start-2 desk:text-8xl">
+        {t(lang).titles.about}
+      </h1>
+      <div class="flex h-70 items-center justify-center rounded-general bg-snow/12 p-4 font-mono text-snow/80 desk:col-start-1 desk:row-span-full desk:row-start-1 desk:aspect-4/5 desk:h-auto" aria-hidden="true">
+        {text.photo}
+      </div>
+      <div class="flex flex-col gap-4 desk:col-start-2 desk:row-start-3 desk:gap-7">
+        <p class="text-xl leading-7 font-bold desk:text-3xl desk:leading-9">{text.intro}</p>
+        <p class="leading-6 text-snow/75 desk:text-xl desk:leading-7">{text.story}</p>
+      </div>
+    </div>
+  </section>
+
+  <Timeline text={text} />
+
+  <section class="bg-card py-16 text-snow desk:py-24">
+    <div class="wrap flex flex-col gap-8 desk:gap-16">
+      <h2 class="font-mono text-3xl leading-9 font-extrabold desk:text-6xl desk:leading-none desk:tracking-[-0.025em]">{text.skills}</h2>
+      <div class="grid gap-8 md:grid-cols-3 md:gap-6 desk:gap-12">
+        {
+          text.columns.map((column) => (
+            <div class="flex min-w-0 flex-col gap-3">
+              <h3 class="font-mono text-xl leading-7 font-extrabold text-accent">{column.title}</h3>
+              <p class="leading-6 text-snow/75 md:max-desk:min-h-18">{column.text}</p>
+              <ul class="flex flex-col gap-3 font-mono leading-6">
+                {column.tools.map((tool) => (
+                  <li class="border-t border-snow/20 pt-3">{tool}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </main>
