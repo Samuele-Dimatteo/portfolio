@@ -1,22 +1,26 @@
 ---
 import { Font } from 'astro:assets';
+import { languages, pathFor, type Lang, type Route } from '../i18n/index.ts';
 import '../styles/global.css';
 
 interface Props {
+  lang: Lang;
+  route?: Route;
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { lang, route, title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {route && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathFor(route, l), Astro.site)} />)}
     <script is:inline>
       try {
         const theme = localStorage.getItem('theme');
