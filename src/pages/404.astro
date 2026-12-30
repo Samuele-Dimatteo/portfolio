@@ -1,0 +1,46 @@
+---
+import { pathFor, type Lang } from '../i18n/index.ts';
+import copy from '../i18n/views/notFound.ts';
+import Base from '../layouts/Base.astro';
+
+export const prerender = false;
+
+const limit = 80;
+const { pathname } = Astro.url;
+const lang: Lang = /^\/en(\/|$)/.test(pathname) ? 'en' : 'it';
+const text = copy[lang];
+
+const decode = (value: string) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
+const characters = Array.from(decode(pathname.slice(1, 1000)).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, '�'));
+const asked = characters.length > limit ? `${characters.slice(0, limit).join('')}…` : characters.join('');
+
+Astro.response.status = 404;
+---
+
+<Base lang={lang} title={text.title} description={text.message}>
+  <main class="flex min-h-[calc(100svh-12.5rem)] flex-col justify-center bg-hero py-5 desk:min-h-[calc(100svh-6.5rem)] desk:pt-30 desk:pb-8">
+    <div class="wrap overflow-hidden rounded-button border border-snow/25 bg-ink text-snow shadow-2xl">
+      <div class="flex h-10 items-center gap-1.5 border-b border-snow/15 px-5 desk:h-13 desk:gap-2.5 desk:px-8" aria-hidden="true">
+        {[0, 1, 2].map(() => <span class="size-2 rounded-full bg-snow/50 desk:size-3" />)}
+      </div>
+      <div class="flex flex-col items-start gap-6 p-6 desk:gap-8 desk:p-16">
+        <div class="flex w-full flex-col gap-2 font-mono text-sm leading-5 wrap-anywhere desk:text-xl desk:leading-7">
+          <p><span class="text-accent">user@portfolio:</span> cd /<bdi>{asked}</bdi></p>
+          {asked && <p class="opacity-75">cd: <bdi>{asked}</bdi>: {text.error}</p>}
+        </div>
+        <h1 class="font-mono text-8xl leading-none font-extrabold tracking-[-0.025em] desk:text-9xl desk:leading-none">
+          <span class="sr-only">{text.heading}</span>
+          <span aria-hidden="true">404</span>
+        </h1>
+        <p class="text-base leading-6 desk:text-xl desk:leading-7">{text.message}</p>
+        <a class="btn w-full desk:w-auto" href={pathFor('home', lang)}>{text.home} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </main>
+</Base>

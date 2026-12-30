@@ -1,14 +1,26 @@
 ---
 import PageHero from '../components/ui/PageHero.astro';
-import { t, type Lang } from '../i18n/index.ts';
+import type { Lang } from '../i18n/index.ts';
+import copy from '../i18n/views/privacy.ts';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const text = copy[lang];
 ---
 
-<main>
-  <PageHero title={t(lang).titles.privacy} />
+<main class="border-b border-text/15">
+  <PageHero title={text.title} lead={text.lead} />
+  <div class="wrap divide-y divide-text/15 py-16 desk:py-24">
+    {
+      text.sections.map((section) => (
+        <section class="grid gap-4 py-8 first:pt-0 last:pb-0 desk:grid-cols-[448fr_752fr] desk:items-start desk:gap-20 desk:py-12">
+          <h2 class="text-xl leading-7 font-bold desk:text-2xl desk:leading-8">{section.title}</h2>
+          <p class="max-w-2xl text-base leading-6 opacity-80 desk:text-lg desk:leading-7">{section.text}</p>
+        </section>
+      ))
+    }
+  </div>
 </main>
