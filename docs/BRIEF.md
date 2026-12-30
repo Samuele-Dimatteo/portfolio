@@ -10,7 +10,7 @@ API keys, .env files or other data not meant for the site.
 - Audience: anyone, including clients, on desktop, laptop, tablet and phone.
 - Assets: none at the start. Texts, photo, experience and projects come later; use realistic samples until then.
   Samples carry no visible note on the site and must all be replaced before delivery.
-- Hosting: own server and own domain; details at deploy time.
+- Hosting: own server, domain `www.samueledimatteo.site`; server details at deploy time.
 - Deadline: as soon as possible, no fixed date.
 - Languages: Italian (default) and English.
 - Analytics: daily visits with history.
@@ -251,5 +251,5 @@ themes and languages.
 
 - Real texts, photo, experience, skills and projects.
 - Privacy data: date, address, retention period, providers.
-- Server and domain details.
+- Server details and DNS.
 - Umami confirmation and server resources.

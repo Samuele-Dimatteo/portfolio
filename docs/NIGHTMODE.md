@@ -1,6 +1,7 @@
 # Night work log
 
-All choices below await approval.
+All choices below await approval, except: motto wording, server-rendered 404, darker form borders and the
+placeholder favicon, approved on 2026-12-30.
 
 ## 2026-12-30: M2 header, menu and footer
 
@@ -54,7 +55,6 @@ message has been delivered.
 
 - SMTP app password: put `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` in `.env`, restart and
   send one message from `/contatti`. Recommendation: do it before approving M5.
-- Domain: `site` in `astro.config.mjs` is `https://example.com`; canonical links, sitemap and robots use it.
 - Behind a proxy all visitors share one rate limit until the proxy settings are done (R1).
 - The floating button covers the right end of the timeline progress bar on desktop. Recommendation: leave it
   unless it bothers you.

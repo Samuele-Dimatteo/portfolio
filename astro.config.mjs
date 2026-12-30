@@ -11,7 +11,7 @@ try {
 }
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://www.samueledimatteo.site',
   adapter: node({ mode: 'standalone' }),
   integrations: [
     react(),
