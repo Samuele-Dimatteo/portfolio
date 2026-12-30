@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../../i18n/index.ts';
+import copy from '../../i18n/views/projects.ts';
+import ProjectImage from '../ui/ProjectImage.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  index: number;
+}
+
+const { project, lang, index } = Astro.props;
+const { title, description, features, tags, url } = project.data;
+const text = copy[lang];
+const flipped = index % 2 === 1;
+---
+
+<article
+  class:list={[
+    'flex flex-col gap-4 desk:grid desk:items-center desk:gap-16',
+    flipped ? 'desk:grid-cols-[496fr_720fr]' : 'desk:grid-cols-[720fr_496fr]',
+  ]}
+>
+  <ProjectImage
+    project={project}
+    lang={lang}
+    label={`[ ${text.screenshot} ${title[lang]} ]`}
+    class:list={['h-60 w-full md:h-96 desk:h-130', flipped && 'desk:order-last']}
+  />
+  <div class="flex min-w-0 flex-col items-start gap-4 desk:gap-6">
+    <div class="flex flex-col gap-1">
+      <p class="font-mono text-base font-extrabold text-accent-text" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+      <h2 class="text-3xl leading-9 font-bold tracking-[-0.025em] desk:text-6xl desk:leading-15">{title[lang]}</h2>
+    </div>
+    <p class="text-base leading-6 opacity-75 desk:text-xl desk:leading-7">{description[lang]}</p>
+    <ul class="arrow-list w-full">
+      {features[lang].map((feature) => <li class="border-text/15 text-base last:border-b-0 [&::before]:font-mono [&::before]:text-sm desk:[&::before]:text-base">{feature}</li>)}
+    </ul>
+    <ul class="flex flex-wrap gap-2">
+      {tags.map((tag) => <li class="tag desk:text-sm">{tag}</li>)}
+    </ul>
+    {
+      url && (
+        <a class="btn" href={url}>
+          {text.view} {title[lang]} <span aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </div>
+</article>

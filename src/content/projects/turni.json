@@ -1,0 +1,38 @@
+{
+  "title": {
+    "it": "Turni",
+    "en": "Turni"
+  },
+  "summary": {
+    "it": "I turni di un bar, senza fogli.",
+    "en": "A bar’s shifts, without paper."
+  },
+  "description": {
+    "it": "Gestione turni per un bar: chi apre, chi chiude, chi ha chiesto il cambio.",
+    "en": "Shift planning for a bar: who opens, who closes, who asked to swap."
+  },
+  "features": {
+    "it": [
+      "Calendario settimanale",
+      "Richieste di cambio con conferma",
+      "Accessi diversi per titolare e staff"
+    ],
+    "en": [
+      "Weekly calendar",
+      "Swap requests with confirmation",
+      "Separate access for owner and staff"
+    ]
+  },
+  "imageAlt": {
+    "it": "Schermata di Turni",
+    "en": "Screenshot of Turni"
+  },
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL"
+  ],
+  "url": "https://example.com",
+  "order": 3,
+  "featured": true
+}

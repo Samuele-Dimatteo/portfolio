@@ -1,0 +1,38 @@
+{
+  "title": {
+    "it": "Maree",
+    "en": "Maree"
+  },
+  "summary": {
+    "it": "Maree del porto più vicino.",
+    "en": "Tides for the nearest harbor."
+  },
+  "description": {
+    "it": "Orari di alta e bassa marea per il porto più vicino, leggibili sotto il sole.",
+    "en": "High and low tide times for the nearest harbor, readable in bright sun."
+  },
+  "features": {
+    "it": [
+      "Interfaccia pensata per lo smartphone",
+      "Dati disponibili anche offline",
+      "Installabile come un’app"
+    ],
+    "en": [
+      "Interface designed for phones",
+      "Data available offline",
+      "Installable like an app"
+    ]
+  },
+  "imageAlt": {
+    "it": "Schermata di Maree",
+    "en": "Screenshot of Maree"
+  },
+  "tags": [
+    "Next.js",
+    "TypeScript",
+    "PWA"
+  ],
+  "url": "https://example.com",
+  "order": 1,
+  "featured": true
+}

@@ -1,6 +1,12 @@
 ---
 import { languages, pathFor, routes, t, type Lang, type Route } from '../i18n/index.ts';
 import Base from '../layouts/Base.astro';
+import Home from '../views/Home.astro';
+import About from '../views/About.astro';
+import Projects from '../views/Projects.astro';
+import Services from '../views/Services.astro';
+import Contact from '../views/Contact.astro';
+import Privacy from '../views/Privacy.astro';
 
 export function getStaticPaths() {
   return languages.flatMap((lang) =>
@@ -18,10 +24,10 @@ interface Props {
 
 const { lang, route } = Astro.props;
 const text = t(lang);
+const views = { home: Home, about: About, projects: Projects, services: Services, contact: Contact, privacy: Privacy };
+const View = views[route];
 ---
 
-<Base lang={lang} route={route} title={text.titles[route]} description={text.description}>
-  <main class="mx-auto max-w-content p-4">
-    <h1 class="text-4xl font-extrabold">{text.titles[route]}</h1>
-  </main>
+<Base lang={lang} route={route} title={route === 'home' ? text.titles.home : `${text.titles[route]} | ${text.titles.home}`} description={text.descriptions[route]}>
+  <View lang={lang} />
 </Base>

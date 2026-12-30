@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectRow from '../components/inner/ProjectRow.astro';
+import ContactBand from '../components/ui/ContactBand.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { t, type Lang } from '../i18n/index.ts';
+import copy from '../i18n/views/projects.ts';
+import { sortByOrder } from '../lib/projects.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = sortByOrder(await getCollection('projects'));
+---
+
+<main>
+  <PageHero title={t(lang).titles.projects} lead={copy[lang].lead} />
+  <div class="wrap flex flex-col gap-14 py-16 desk:gap-24 desk:py-24">
+    {projects.map((project, index) => <ProjectRow project={project} lang={lang} index={index} />)}
+  </div>
+  <ContactBand lang={lang} />
+</main>

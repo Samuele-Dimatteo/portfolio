@@ -11,9 +11,17 @@ try {
 }
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://www.samueledimatteo.site',
   adapter: node({ mode: 'standalone' }),
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      serialize(item) {
+        const home = ['/', '/en/'].includes(new URL(item.url).pathname);
+        return home ? item : { ...item, url: item.url.replace(/\/$/, '') };
+      },
+    }),
+  ],
   session: false,
   fonts: [
     {
@@ -32,6 +40,14 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['monospace'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Schibsted Grotesk',
+      cssVariable: '--font-schibsted',
+      weights: [800],
+      styles: ['normal'],
+      subsets: ['latin'],
     },
   ],
   vite: { plugins: [tailwindcss()] },

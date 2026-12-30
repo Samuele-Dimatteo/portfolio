@@ -1,0 +1,35 @@
+---
+import ContactForm from '../components/contact/ContactForm.tsx';
+import PageHero from '../components/ui/PageHero.astro';
+import { pathFor, t, type Lang } from '../i18n/index.ts';
+import copy from '../i18n/views/contact.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = copy[lang];
+---
+
+<main>
+  <PageHero title={t(lang).titles.contact} />
+  <section class="py-16 desk:py-24">
+    <div class="wrap grid items-start gap-10 desk:grid-cols-[minmax(0,448fr)_minmax(0,752fr)] desk:gap-20">
+      <p class="text-lg leading-7 opacity-70">{text.intro}</p>
+      <div>
+        <div class="contact-form">
+          <ContactForm client:load text={text} privacyHref={pathFor('privacy', lang)} />
+        </div>
+        <noscript>
+          <style>
+            .contact-form {
+              display: none;
+            }
+          </style>
+          <p class="rounded-general bg-surface px-5 py-6 text-lg leading-7 desk:p-12">{text.noScript}</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</main>

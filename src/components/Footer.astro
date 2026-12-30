@@ -1,0 +1,24 @@
+---
+import { pathFor, t, type Lang } from '../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = t(lang).footer;
+const nav = t(lang).nav;
+const pages = ['about', 'projects', 'services', 'contact'] as const;
+---
+
+<footer class="px-5 pt-6 pb-4 text-center text-sm md:px-0 md:py-10 md:text-base">
+  <noscript>
+    <nav class="flex flex-wrap justify-center gap-x-6 font-bold min-[56.25rem]:hidden" aria-label={nav.main}>
+      {pages.map((page) => <a class="flex h-11 items-center" href={pathFor(page, lang)}>{nav[page]}</a>)}
+    </nav>
+  </noscript>
+  <div class="mx-auto flex flex-col items-center md:w-[min(90%,1280px)] md:flex-row md:justify-between">
+    <p class="text-text/70">{text.rights}</p>
+    <a class="flex h-11 items-center font-bold md:h-6" href={pathFor('privacy', lang)}>{text.privacy}</a>
+  </div>
+</footer>

@@ -10,7 +10,7 @@ API keys, .env files or other data not meant for the site.
 - Audience: anyone, including clients, on desktop, laptop, tablet and phone.
 - Assets: none at the start. Texts, photo, experience and projects come later; use realistic samples until then.
   Samples carry no visible note on the site and must all be replaced before delivery.
-- Hosting: own server and own domain; details at deploy time.
+- Hosting: own server, domain `www.samueledimatteo.site`; server details at deploy time.
 - Deadline: as soon as possible, no fixed date.
 - Languages: Italian (default) and English.
 - Analytics: daily visits with history.
@@ -66,7 +66,8 @@ Figma is the reference for layout, copy and states. Hidden layers are discarded 
 
 Stack: TypeScript (strict), Astro 7 (Node >= 22.23.4), React, Tailwind CSS, Tabler Icons.
 
-- Astro with `@astrojs/node` (standalone). All pages are prerendered; only `/api/contact` runs on the server.
+- Astro with `@astrojs/node` (standalone). All pages are prerendered except the 404 page, which the server renders in the language of the URL; `/api/contact` also runs
+  on the server.
   Rejected: full server rendering (more load, no benefit) and static only with an external form service
   (third-party data, free tier limits).
 - React only for interactive parts: site menu, contact form. Everything else in `.astro` components with small
@@ -104,22 +105,22 @@ Dependencies: `astro`, `@astrojs/node`, `@astrojs/react`, `@astrojs/sitemap`, `r
 
 ## Work plan
 
-Version 2.0: rebuilt on the approved design (history of 1.x in git). Status values: to do, in progress, blocked,
+Version 2.2: rebuilt on the approved design (history of 1.x in git). Status values: to do, in progress, blocked,
 awaiting approval, done.
 
 | ID | Major task | Done when | Depends on | Status |
 |---|---|---|---|---|
 | D | Design (P1) | Figma approved | - | done |
 | M1 | Foundation | `check` and `build` pass, both languages and themes work | D | done |
-| M2 | Header, menu, footer | navigation matches Figma with mouse, touch and keyboard | M1 | to do |
-| M3 | Landing | landing matches Figma in all variants | M2 | to do |
-| M4 | Inner pages | About, Projects, Services, Privacy, 404 match Figma | M3 | to do |
-| M5 | Contact | a real message arrives and every form state works | M2 | to do |
-| M6 | SEO | metadata, `hreflang`, sitemap and robots verified | M4, M5 | to do |
+| M2 | Header, menu, footer | navigation matches Figma with mouse, touch and keyboard | M1 | awaiting approval |
+| M3 | Landing | landing matches Figma in all variants | M2 | awaiting approval |
+| M4 | Inner pages | About, Projects, Services, Privacy, 404 match Figma | M3 | awaiting approval |
+| M5 | Contact | a real message arrives and every form state works | M2 | blocked |
+| M6 | SEO | metadata, `hreflang`, sitemap and robots verified | M4, M5 | awaiting approval |
 | Q1 | Final QA (P3) | Definition of Done met, results in `docs/QA.md` | M1-M6 | to do |
 | R1 | Deploy (P4) | delivery accepted | Q1, server details, real content | to do |
 
-All sub-tasks below are "to do". Every UI sub-task is checked against Figma at 1440, 768 and 390, in both
+Sub-tasks of M2 to M6 are "awaiting approval", M5 is blocked on SMTP credentials, Q1 and R1 are "to do". Every UI sub-task is checked against Figma at 1440, 768 and 390, in both
 themes and languages.
 
 ### Rules for all development sub-tasks
@@ -248,7 +249,9 @@ themes and languages.
 
 ## Open questions
 
+- Real email delivery (M5) is deferred until after the site adjustments.
+- Release `0.1.0` is the first coded version; M2 to M6 are still open to adjustments.
 - Real texts, photo, experience, skills and projects.
 - Privacy data: date, address, retention period, providers.
-- Server and domain details.
+- Server details and DNS.
 - Umami confirmation and server resources.
