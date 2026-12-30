@@ -108,7 +108,7 @@ awaiting approval, done.
 | ID | Major task | Done when | Depends on | Status |
 |---|---|---|---|---|
 | D | Design (P1) | Figma approved | - | done |
-| M1 | Foundation | `check` and `build` pass, both languages and themes work | D | to do |
+| M1 | Foundation | `check` and `build` pass, both languages and themes work | D | awaiting approval |
 | M2 | Header, menu, footer | navigation matches Figma with mouse, touch and keyboard | M1 | to do |
 | M3 | Landing | landing matches Figma in all variants | M2 | to do |
 | M4 | Inner pages | About, Projects, Services, Privacy, 404 match Figma | M3 | to do |
