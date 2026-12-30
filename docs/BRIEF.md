@@ -96,6 +96,8 @@ Dependencies: `astro`, `@astrojs/node`, `@astrojs/react`, `@astrojs/sitemap`, `r
 - One public repository holds code and published content.
 - The terminal window replaced the isometric laptop; `@lucasmarkes/hairline` is no longer used.
 - Contact is its own page; the landing ends with a call to action.
+- `overrides` in `package.json` pins patched `css-select`, `css-what` and `domutils` under `svgo`; remove
+  it once `svgo` requires those versions.
 - All site copy uses the first person singular; the plural wording in the Figma hero is rewritten in code.
 - Landing order: hero, About, Projects, Services, "Got an idea?", footer.
 - No cookie policy: the site uses no cookies.
