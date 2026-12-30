@@ -249,6 +249,8 @@ themes and languages.
 
 ## Open questions
 
+- Real email delivery (M5) is deferred until after the site adjustments.
+- Release `0.1.0` is the first coded version; M2 to M6 are still open to adjustments.
 - Real texts, photo, experience, skills and projects.
 - Privacy data: date, address, retention period, providers.
 - Server details and DNS.
