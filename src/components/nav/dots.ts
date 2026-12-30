@@ -39,12 +39,18 @@ export function useDots<T extends HTMLElement>(setup: (el: T, canvas: HTMLCanvas
       el.append(canvas);
       el.dataset.dots = '';
       let last: number | undefined;
+      let painted = '';
       const loop = (ms: number) => {
+        frame = requestAnimationFrame(loop);
         const now = ms / 1000;
+        if (last !== undefined && now - last < 1 / 32) return;
         const dt = Math.min(now - (last ?? now), 1 / 30);
         last = now;
-        if (!hidden(el)) draw(now, dt);
-        frame = requestAnimationFrame(loop);
+        if (hidden(el)) return;
+        const look = still() ? getComputedStyle(el).color : '';
+        if (look && look === painted) return;
+        painted = look;
+        draw(now, dt);
       };
       frame = requestAnimationFrame(loop);
     });

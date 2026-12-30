@@ -1,13 +1,14 @@
 import { IconArrowUpRight, IconChevronDown, IconChevronUp, IconCompass, IconSettings, IconX } from '@tabler/icons-react';
 import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import type { Dictionary } from '../../i18n/it.ts';
-import type { Lang } from '../../i18n/routes.ts';
+import type { Lang, Route } from '../../i18n/routes.ts';
 import { drop, useDots, wordmark } from './dots.ts';
 import { LanguageSwitch, ThemeSwitch } from './Switches.tsx';
 
 interface Props {
   text: Dictionary['nav'];
   lang: Lang;
+  current: Route;
   hrefs: Record<'home' | 'about' | 'projects' | 'services' | 'contact', string>;
   alternates: Record<Lang, string>;
 }
@@ -27,7 +28,7 @@ const backdrop = (event: MouseEvent<HTMLDialogElement>) => {
   if (event.target === event.currentTarget) event.currentTarget.close();
 };
 
-function Menu({ text, lang, hrefs, alternates }: Props) {
+function Menu({ text, lang, current, hrefs, alternates }: Props) {
   return (
     <>
       <p className="menu-label menu-label-navigate">
@@ -36,7 +37,7 @@ function Menu({ text, lang, hrefs, alternates }: Props) {
       </p>
       <nav aria-label={text.main}>
         {(['about', 'projects', 'services', 'contact'] as const).map((key) => (
-          <a key={key} className="menu-row" href={hrefs[key]}>
+          <a key={key} className="menu-row" href={hrefs[key]} aria-current={key === current ? 'page' : undefined}>
             <span>{text[key]}</span>
             <IconArrowUpRight size={24} aria-hidden="true" />
           </a>
@@ -56,7 +57,8 @@ function Menu({ text, lang, hrefs, alternates }: Props) {
 }
 
 export default function SiteNav(props: Props) {
-  const { text, lang, hrefs, alternates } = props;
+  const { text, lang, current, hrefs, alternates } = props;
+  const bar = useRef<HTMLDivElement>(null);
   const [floating, setFloating] = useState(false);
   const [open, setOpen] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
@@ -64,10 +66,10 @@ export default function SiteNav(props: Props) {
   const button = useDots<HTMLButtonElement>(drop);
 
   useEffect(() => {
-    const scroll = () => setFloating(scrollY > 80);
+    const scroll = () => setFloating(scrollY > 80 && !bar.current?.querySelector(':focus-visible'));
     scroll();
     addEventListener('scroll', scroll, { passive: true });
-    const wide = matchMedia('(min-width: 900px)');
+    const wide = matchMedia('(min-width: 56.25rem)');
     const resize = () => (wide.matches ? sheet : drawer).current?.close();
     wide.addEventListener('change', resize);
     return () => {
@@ -84,15 +86,21 @@ export default function SiteNav(props: Props) {
 
   return (
     <header className="site-nav" data-floating={floating || undefined}>
-      <div className="bar" inert={floating}>
+      <div ref={bar} className="bar" inert={floating}>
         <Wordmark href={hrefs.home} label={text.home} size={24} intro />
         <nav className="bar-links" aria-label={text.main}>
-          <a href={hrefs.about}>{text.about}</a>
-          <a href={hrefs.projects}>{text.projects}</a>
-          <a href={hrefs.services}>{text.services}</a>
+          <a href={hrefs.about} aria-current={current === 'about' ? 'page' : undefined}>
+            {text.about}
+          </a>
+          <a href={hrefs.projects} aria-current={current === 'projects' ? 'page' : undefined}>
+            {text.projects}
+          </a>
+          <a href={hrefs.services} aria-current={current === 'services' ? 'page' : undefined}>
+            {text.services}
+          </a>
         </nav>
         <div className="bar-tools">
-          <a className="tinted-button cta" href={hrefs.contact}>
+          <a className="tinted-button cta" href={hrefs.contact} aria-current={current === 'contact' ? 'page' : undefined}>
             <span>{text.contactMe}</span>
           </a>
           <span className="bar-divider" aria-hidden="true" />
