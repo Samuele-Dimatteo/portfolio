@@ -1,5 +1,6 @@
 export const it = {
   description: 'Siti e applicazioni web, dal disegno alla messa online.',
+  contactBand: 'Raccontami cosa ti serve, anche in due righe.',
   nav: {
     about: 'Chi sono',
     projects: 'Progetti',

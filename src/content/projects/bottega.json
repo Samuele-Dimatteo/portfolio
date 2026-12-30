@@ -1,0 +1,38 @@
+{
+  "title": {
+    "it": "Bottega",
+    "en": "Bottega"
+  },
+  "summary": {
+    "it": "Catalogo e ordini di un negozio.",
+    "en": "A shop’s catalogue and orders."
+  },
+  "description": {
+    "it": "Il catalogo online di un negozio di quartiere, con ordini da ritirare in bottega.",
+    "en": "The online catalogue of a neighbourhood shop, with orders picked up in store."
+  },
+  "features": {
+    "it": [
+      "Catalogo aggiornato dal negoziante",
+      "Ordini con ritiro in negozio",
+      "Pagine veloci anche con rete lenta"
+    ],
+    "en": [
+      "Catalogue updated by the shopkeeper",
+      "Orders with in-store pickup",
+      "Fast pages on slow networks"
+    ]
+  },
+  "imageAlt": {
+    "it": "Schermata di Bottega",
+    "en": "Screenshot of Bottega"
+  },
+  "tags": [
+    "React",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "url": "https://example.com",
+  "order": 2,
+  "featured": true
+}

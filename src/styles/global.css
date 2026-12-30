@@ -26,6 +26,7 @@
   --radius-button: 16px;
   --container-content: 1280px;
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-desk: 56.25rem;
 }
 
 @theme inline {
@@ -52,5 +53,34 @@
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, var(--container-content));
+    margin-inline: auto;
+    @variant desk {
+      width: min(90%, var(--container-content));
+    }
+  }
+
+  .btn {
+    @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-button bg-accent px-8 py-4 text-base font-bold text-ink;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-accent px-3 py-1 font-mono text-xs;
+  }
+
+  .arrow-list > li {
+    @apply flex gap-3 border-t border-text/12 py-3 text-sm desk:text-base;
+  }
+  .arrow-list > li:last-child {
+    @apply border-b;
+  }
+  .arrow-list > li::before {
+    content: "→" / "";
+    @apply text-accent-text;
   }
 }

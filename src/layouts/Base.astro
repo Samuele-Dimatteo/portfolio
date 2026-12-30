@@ -42,9 +42,9 @@ const alternates = { it: pathFor(route ?? 'home', 'it'), en: pathFor(route ?? 'h
     <Font cssVariable="--font-jetbrains" />
     <Font cssVariable="--font-schibsted" preload />
   </head>
-  <body class="flex min-h-dvh flex-col pb-24 min-[56.25rem]:pb-0">
+  <body class="flex min-h-dvh flex-col pb-24 desk:pb-0">
     <SiteNav client:load text={t(lang).nav} lang={lang} current={route ?? 'home'} hrefs={hrefs} alternates={alternates} />
-    <div class="flex-1 min-[56.25rem]:pt-28">
+    <div class="flex-1">
       <slot />
     </div>
     <Footer lang={lang} />

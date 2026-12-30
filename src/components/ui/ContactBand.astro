@@ -1,0 +1,17 @@
+---
+import { pathFor, t, type Lang } from '../../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = t(lang);
+---
+
+<section class="bg-surface py-16 desk:py-24">
+  <div class="wrap flex flex-col gap-6 desk:flex-row desk:items-center desk:justify-between">
+    <p class="text-xl leading-7 desk:text-3xl desk:leading-9">{text.contactBand}</p>
+    <a class="btn shrink-0" href={pathFor('contact', lang)}>{text.nav.contactMe} <span aria-hidden="true">→</span></a>
+  </div>
+</section>

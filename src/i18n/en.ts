@@ -2,6 +2,7 @@ import type { Dictionary } from './it.ts';
 
 export const en: Dictionary = {
   description: 'Websites and web apps, from design to launch.',
+  contactBand: 'Tell me what you need, even in a couple of lines.',
   nav: {
     about: 'About',
     projects: 'Projects',

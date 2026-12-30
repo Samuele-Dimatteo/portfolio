@@ -1,0 +1,14 @@
+---
+import PageHero from '../components/ui/PageHero.astro';
+import { t, type Lang } from '../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<main>
+  <PageHero title={t(lang).titles.about} />
+</main>
