@@ -1,7 +1,10 @@
 ---
 import { Font } from 'astro:assets';
-import { languages, pathFor, type Lang, type Route } from '../i18n/index.ts';
+import Footer from '../components/Footer.astro';
+import SiteNav from '../components/nav/SiteNav.tsx';
+import { languages, pathFor, t, type Lang, type Route } from '../i18n/index.ts';
 import '../styles/global.css';
+import '../styles/nav.css';
 
 interface Props {
   lang: Lang;
@@ -11,13 +14,21 @@ interface Props {
 }
 
 const { lang, route, title, description } = Astro.props;
+const hrefs = {
+  home: pathFor('home', lang),
+  about: pathFor('about', lang),
+  projects: pathFor('projects', lang),
+  services: pathFor('services', lang),
+  contact: pathFor('contact', lang),
+};
+const alternates = { it: pathFor(route ?? 'home', 'it'), en: pathFor(route ?? 'home', 'en') };
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {route && languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathFor(route, l), Astro.site)} />)}
@@ -29,8 +40,13 @@ const { lang, route, title, description } = Astro.props;
     </script>
     <Font cssVariable="--font-figtree" preload />
     <Font cssVariable="--font-jetbrains" />
+    <Font cssVariable="--font-schibsted" preload />
   </head>
-  <body>
-    <slot />
+  <body class="flex min-h-dvh flex-col pb-24 min-[900px]:pb-0">
+    <SiteNav client:load text={t(lang).nav} lang={lang} hrefs={hrefs} alternates={alternates} />
+    <div class="flex-1 min-[900px]:pt-28">
+      <slot />
+    </div>
+    <Footer lang={lang} />
   </body>
 </html>

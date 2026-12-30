@@ -33,6 +33,14 @@ export default defineConfig({
       subsets: ['latin'],
       fallbacks: ['monospace'],
     },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Schibsted Grotesk',
+      cssVariable: '--font-schibsted',
+      weights: [800],
+      styles: ['normal'],
+      subsets: ['latin'],
+    },
   ],
   vite: { plugins: [tailwindcss()] },
 });
